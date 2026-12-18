@@ -187,15 +187,15 @@ hajun:{name:"하준",grp:"high",type:"국영수사과 중심",tag:"초5",line:"E
   ["과학\nEBS 만점왕",["EBS 만점왕 과학 1강","만점왕 문제 풀기","실험 과정 순서도","“왜?” 질문 1개","헷갈리는 용어 비교표","그래프 해석 연습","관찰 일기","단원평가 풀기"]],
   ["스스로 계획\n마음 · 생활",["일요일에 주간 계획","오늘 할 일 3개","시간 대신 양으로","끝나면 체크","폰 30분 약속","노력한 점 칭찬","10시에 잠자기","운동 주 3회"]]]),
  ch:{t:["최상위S 2문제 + 오답 노트","영단어 20개 + 백지 시험","EBS 만점왕 사회·과학 1강"],st:[[1,1,1,0,1,1,0],[1,0,1,1,0,0,0],[1,1,1,1,0,1,1]]}},
-jia:{name:"지아",grp:"high",type:"전과목",tag:"초6",line:"국영수사과·한국사·중학 준비",
- man:mkMan("중학교 가기 전\n모든 과목 고르게",[
+jia:{name:"지아",grp:"high",type:"전과목",tag:"초6",line:"국영수사과·한국사 고르게",
+ man:mkMan("6학년\n모든 과목 고르게",[
   ["국어",["교과서 한 단락 한 문장 요약","독해력 문제집 1지문","처음 본 한자어 정리","주어·서술어·목적어 설명","독서록 3줄","주 2권 읽기","글쓰기 주 1편","소리 내어 막힘없이 읽기"]],
   ["영어",["리딩 1지문","영단어 20개 + 백지 시험","문법 1과","문장 통째로 따라 쓰기","영어 영상 20분","영어 일기 3문장","틀린 문법 이유 쓰기","중학 영단어 미리 보기"]],
   ["수학",["분수·소수 나눗셈 개념","비와 비율 말로 설명","디딤돌 응용 2쪽","오답 노트 1문제","서술형 문제집 1장","최상위S 2문제 도전","네모 문제 = 방정식 준비","단원 끝 확인 시험"]],
   ["사회",["수업 날 10분 다시 읽기","핵심 낱말 형광펜","지도·그래프 읽기","EBS 만점왕 1강","단원평가 풀기","뉴스 1개 연결하기","한 단원 마인드맵","가족에게 설명하기"]],
   ["한국사",["시대 순서 연표 만들기","인물 카드 1장","5학년 역사 단원 복습","역사 만화·책 1권","사건 원인→결과 쓰기","박물관·유적지 가기","시대별 핵심 낱말","한능검 기본 기출 10문제"]],
   ["과학",["“왜?” 질문 1개","실험 과정 순서도","교과서 여백에 뜻 쓰기","그래프 해석 연습","EBS 만점왕 1강","관찰 일기","단원평가 풀기","헷갈리는 용어 비교표"]],
-  ["중학교 준비\n(중등 맛보기)",["중학교 과목·시간표 알아보기","지필·수행평가 차이 알기","전과목 고르게 = 나중에 내신","점수를 기록하는 습관","관심 진로 1개 찾아보기","고교학점제 이야기 듣기","플래너 스스로 쓰기","중1 첫 시험 미리 상상"]],
+  ["스스로 계획",["일요일에 주간 계획","오늘 할 일 3개","플래너 스스로 쓰기","시간 대신 양으로","끝나면 체크","점수를 기록하는 습관","못 한 일 이유 쓰기","하루 돌아보기 1줄"]],
   ["마음 · 생활",["어제의 나와 비교","노력한 점 칭찬","불안하면 할 일 1개만","모르는 건 질문하기","10시 30분에 잠자기","폰 1시간 약속","운동 주 3회","감사 일기 1줄"]]]),
  ch:{t:["사회·과학 수업 날 10분 다시 읽기","한국사 연표 1시대씩","영단어 20개 + 백지 시험"],st:[[1,1,0,1,1,0,0],[1,0,1,0,1,1,0],[1,1,1,1,1,0,1]]}}
 };
@@ -205,7 +205,7 @@ const GRP=[["low","저학년 (1~3학년)"],["high","고학년 (4~6학년)"]];
 const TPL=[
  ["low","저학년 · 국영수 중심",["국어 읽기","국어 쓰기","수학 계산","수학 생각","영어 소리","영어 낱말","공부 습관","마음 · 몸"]],
  ["highK","고학년 · 국영수사과 중심",["국어 독해 · 어휘","수학 개념","수학 서술형 · 심화","영어 단어","영어 독해 · 문법","사회","과학","계획 · 마음"]],
- ["highA","고학년 · 전과목",["국어","영어","수학","사회","한국사","과학","중학교 준비","마음 · 생활"]],
+ ["highA","고학년 · 전과목",["국어","영어","수학","사회","한국사","과학","스스로 계획","마음 · 생활"]],
  ["none","빈 칸에서 시작",[]]
 ];
 
@@ -250,7 +250,7 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 const KEY="kidMandalart1";
 const blank=()=>({info:{name:"",grade:"",cls:"",tpl:""},man:{main:"",subs:Array(9).fill(""),act:Array.from({length:9},()=>Array(9).fill(""))},ch:{t:["","",""],st:Array.from({length:3},()=>Array(7).fill(0))}});
 const merge=(b,s)=>{if(s&&typeof s==="object"&&!Array.isArray(s)&&b&&typeof b==="object"&&!Array.isArray(b)){for(const k in s)b[k]=k in b?merge(b[k],s[k]):s[k];return b}return s===undefined?b:s};
-let S={mode:"ex",who:"haneul",ui:{blk:4,cell:null,cat:0,reset:null,tpl:null},me:blank()};
+let S={mode:"ex",who:"haneul",ui:{blk:4,cell:null,cat:0,reset:null,tpl:null,mid:""},me:blank()};
 const ed=()=>S.mode==="me";
 const D=()=>ed()?S.me:EX[S.who];
 const PH=()=>EX[S.who];
@@ -325,6 +325,7 @@ function vPrac(){
  <div class="pinfo"><label><span class="lbl">학년</span><input id="pi-grade" data-k="info.grade" value="${esc(i.grade)}" placeholder="예: 3" inputmode="numeric" autocomplete="off"></label><label><span class="lbl">반</span><input id="pi-cls" data-k="info.cls" value="${esc(i.cls)}" placeholder="예: 2" inputmode="numeric" autocomplete="off"></label><label><span class="lbl">이름</span><input id="pi-name" data-k="info.name" value="${esc(i.name)}" placeholder="예: 김하늘" autocomplete="off"></label></div>
  <div class="lbl" style="margin-top:14px">틀 고르기 · 둘레 8칸에 과목 이름이 먼저 들어가요</div>
  <div class="tpls">${TPL.map(([k,l,a])=>`<button type="button" data-act="tpl" data-v="${k}"><b>${l}</b><small>${a.length?esc(a.join(" · ")):"8칸을 내가 직접 정해요"}</small></button>`).join("")}</div>
+ <p class="note" style="margin:10px 0 0">중학교 준비는 고르고 싶은 사람만 넣는 선택 칸이에요. <button type="button" class="btn" data-act="midsch">+ 중학교 준비 칸 넣기</button>${S.ui.mid?` <b>${esc(S.ui.mid)}</b>`:""}</p>
  <div class="dlg${pend?" on":""}">이미 쓴 만다라트가 있어요. “${pend?esc(pend[1]):""}” 틀로 바꾸면 둘레와 바깥 칸이 지워져요. <button type="button" class="btn o" data-act="tpl" data-v="${pend?pend[0]:""}">바꾸기</button><button type="button" class="btn" data-act="tplN">취소</button></div>
  ${SERVER_URL?`<div class="send"><button type="button" class="btn o" data-act="send">선생님께 보내기</button><span id="sendSt" class="note" style="margin:0">${esc(sendMsg())}</span></div>`:""}
  </div>`;
@@ -338,7 +339,7 @@ const STEPS=`<ol class="steps">
 </ol>`;
 const ADULT=`<div class="sheet"><div class="shead"><h2>어른이 <em>도와줄 때</em></h2><span class="note" style="margin:0">부모님 · 선생님께</span></div>
 <ul class="adult">
- <li><strong>학년에 맞는 틀을 골라요</strong>저학년은 국영수 기초 습관에 집중해요. 고학년은 국영수사과 중심(EBS 만점왕, 서술형·최상위S 문제집, 영단어 20개)이나, 한국사와 중학교 준비까지 보는 전과목 틀 중에서 골라요. 6학년은 ‘중학교 준비’ 칸으로 지필·수행평가와 전과목 성적 관리를 미리 맛봐요.</li>
+ <li><strong>학년에 맞는 틀을 골라요</strong>저학년은 국영수 기초 습관에 집중해요. 고학년은 국영수사과 중심(EBS 만점왕, 서술형·최상위S 문제집, 영단어 20개)이나, 한국사까지 보는 전과목 틀 중에서 골라요. 중학교 준비는 원하는 아이만 ‘중학교 준비 칸 넣기’로 더해요.</li>
  <li><strong>아이가 고르게 해 주세요</strong>어른이 정해 주는 목표보다 스스로 고른 목표를 더 오래 지켜요. 아이디어 카드는 고를 거리를 주는 용도예요.</li>
  <li><strong>“할 수 있다”를 먼저 쌓아요</strong>작은 성공이 쌓이면 자기효능감이 자라고, 그게 공부 몰입으로 이어져요. 처음 행동은 아주 쉽게 잡아요.</li>
  <li><strong>결과보다 노력을 칭찬해요</strong>“100점이네”보다 “매일 10문장 쓴 게 보여”처럼, 아이가 한 행동을 짚어 주세요.</li>
@@ -381,6 +382,7 @@ document.addEventListener("click",e=>{
  else if(a==="cell"){S.ui.cell=+v;render(true);document.querySelector(".picker")?.scrollIntoView({block:"nearest",behavior:"smooth"});return}
  else if(a==="tpl"){const has=POS.some(x=>m.man.subs[x])||m.man.main;if(has&&S.ui.tpl!==v){S.ui.tpl=v;render(true);return}applyTpl(v);S.ui.tpl=null}
  else if(a==="tplN")S.ui.tpl=null;
+ else if(a==="midsch"){const sb=m.man.subs,ac=m.man.act;let k=POS.find(x=>/중학/.test(sb[x]));if(k!=null){S.ui.mid="이미 들어 있어요."}else{k=POS.find(x=>!sb[x].trim());if(k==null)k=POS.slice().reverse().find(x=>ac[x].every(y=>!y.trim())&&!/마음/.test(sb[x]));if(k==null){S.ui.mid="빈 칸이 없어요. 둘레 칸 하나를 비우고 눌러요."}else{if(!m.info.tpl)m.info.tpl="빈 칸";sb[k]="중학교 준비";S.ui.blk=k;S.ui.cell=4;S.ui.mid="‘"+(POS.indexOf(k)+1)+"번째 칸’에 넣었어요."}}}
  else if(a==="send"){sendNow();const el=$("sendSt");if(el&&!S.me.info.name)el.textContent="이름을 먼저 써 주세요.";return}
  else if(a==="stamp"){const [i,j]=v.split(".").map(Number);m.ch.st[i][j]=m.ch.st[i][j]?0:1}
  else if(a==="reset")S.ui.reset=v;
@@ -393,7 +395,7 @@ document.addEventListener("click",e=>{
 const start=data=>{
  let s=data&&data.me?data:null;
  if(!s){try{s=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}}
- if(s){S.me=merge(blank(),s.me||{});if(s.mode)S.mode=s.mode;if(EX[s.who])S.who=s.who;if(s.ui)Object.assign(S.ui,s.ui,{reset:null,tpl:null})}
+ if(s){S.me=merge(blank(),s.me||{});if(s.mode)S.mode=s.mode;if(EX[s.who])S.who=s.who;if(s.ui)Object.assign(S.ui,s.ui,{reset:null,tpl:null,mid:""})}
  if(SERVER_URL)$("ftSave").textContent="쓴 내용은 이 기기에 저장되고, 실습하기에서 이름을 쓰면 선생님 구글 시트에도 보내져요.";
  if(S.mode==="me"&&S.ui.cell==null)S.ui.cell=firstCell(S.me.man,S.ui.blk);
  render();
