@@ -4,405 +4,661 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>어린이 만다라트</title>
-<meta name="claude:search" content="초등학생이 꿈 하나를 가운데 쓰고, 도와줄 8가지와 작은 행동 64개로 넓혀 가는 만다라트 목표 계획표입니다. 저학년·중학년·고학년 예시를 보고, 아이디어 카드를 눌러 칸을 채우고, 이번 주 도전 3가지에 별 도장을 찍을 수 있어요. 모눈종이 바탕에 주황과 남색으로 꾸몄고, 쓴 내용은 그 기기에 저장됩니다. 목표 세우기 활동지, 꿈 계획표, 만다라트 차트와 비슷합니다.">
+<meta name="description" content="초등학생이 목표 하나를 이번 주 약속으로 바꾸는 학습 코칭 만다라트. 동기 탐색, 목표 설정, 만다라트, 주간 계획, 돌아보기 5단계.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#fbfaf7,#0f2133);--grid:light-dark(#e9ecf1,#18304a);--card:light-dark(#ffffff,#152b42);
---ink:light-dark(#18202b,#eef2f7);--mute:light-dark(#5d6775,#a9b6c6);--line:light-dark(#c9d1dc,#2d4a69);
---navy:light-dark(#1d3c5a,#9cc3e6);--navyf:#1d3c5a;--org:#f26b3a;--orgs:light-dark(#ffe4d8,#4a2a1e);--soft:light-dark(#eef3f8,#1b3550);--yel:light-dark(#fff3c4,#4a3f12)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;
+--bg:#fbfaf7;--grid:#e9ecf1;--card:#fff;--ink:#18202b;--mute:#5d6775;--line:#c9d1dc;
+--navy:#1d3c5a;--org:#f26b3a;--orgd:#c24a1e;--orgs:#ffe4d8;--soft:#eef3f8;--yel:#fff3c4;--grn:#2f8f5b;--grns:#dff3e7}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;
 background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px}
-h1,h2,h3,.disp{font-family:"Jua","Noto Sans KR",sans-serif;font-weight:400;line-height:1.1;margin:0}
+h1,h2,h3,.disp{font-family:"Jua","Noto Sans KR",sans-serif;font-weight:400;line-height:1.15;margin:0}
+h2{font-size:clamp(26px,4vw,34px)}h3{font-size:22px}
+h2 em,h1 span{font-style:normal;color:var(--org)}
 button{font:inherit;color:inherit;cursor:pointer}
-textarea,input{font:inherit;font-size:16px;color:var(--ink);background:transparent}
-input{border:0;border-bottom:1px solid var(--line);padding:6px 4px;width:100%;border-radius:0}
+input,textarea,select{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;width:100%}
+textarea{resize:vertical;min-height:64px}
 :focus-visible{outline:3px solid var(--org);outline-offset:1px}
-textarea::placeholder,input::placeholder{color:var(--mute);opacity:.55}
+::placeholder{color:var(--mute);opacity:.7}
 .wrap{max-width:1100px;margin:0 auto;padding:0 max(16px,4vw)}
-header.top{background:var(--navyf);color:#fff;padding:22px 0 18px}
-header.top .wrap{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end;justify-content:space-between}
-header.top h1{font-size:clamp(34px,6.5vw,52px)}
-header.top h1 span{color:var(--org)}
-header.top p{margin:6px 0 0;color:#cfe0f0;font-size:16px}
+header.top{background:var(--navy);color:#fff;padding:20px 0 16px}
+header.top .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+header.top h1{font-size:clamp(32px,6vw,48px)}
+header.top p{margin:4px 0 0;color:#cfe0f0;font-size:16px}
 .seg{display:inline-flex;background:rgba(255,255,255,.12);border-radius:999px;padding:4px;gap:4px}
-.seg button{border:0;background:transparent;color:#fff;padding:10px 20px;border-radius:999px;min-height:44px;font-weight:700}
+.seg button{border:0;background:transparent;color:#fff;padding:9px 18px;border-radius:999px;min-height:44px;font-weight:700}
 .seg button[aria-pressed=true]{background:var(--org)}
-.who{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px 16px;align-items:stretch;padding:16px 0 0}
-@media(max-width:760px){.who{grid-template-columns:minmax(0,1fr)}}
-.who button{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:8px 14px;min-height:44px;text-align:left;line-height:1.3}
-.wg{display:flex;flex-direction:column;min-width:0}.wb{flex:1;display:grid;grid-template-columns:repeat(var(--n,1),minmax(0,1fr));gap:16px;margin-top:4px}.wb button{height:100%}
-@media(max-width:520px){.wb{grid-template-columns:minmax(0,1fr)}}
-.who>.note{grid-column:1/-1}
-.badge{font-family:"Noto Sans KR",sans-serif;font-size:14px;font-weight:700;background:var(--orgs);color:var(--ink);border-radius:999px;padding:3px 10px;vertical-align:middle}
-.send{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:14px}
-.prac{margin-bottom:16px;border-color:var(--org);border-width:2px}
-.pinfo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px 16px}
-.pinfo label{display:block}
-.tpls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px;margin-top:6px}
-.tpls button{border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;min-height:44px;text-align:left;line-height:1.35}
-.tpls button:hover{border-color:var(--org)}
-.tpls button b{display:block;font-family:Jua,sans-serif;font-weight:400;font-size:19px;color:var(--navy)}
-.tpls button small{color:var(--mute);font-size:13px}
-.who button small{display:block;color:var(--mute);font-size:13px}
-.who button[aria-pressed=true]{border:2px solid var(--org);background:var(--orgs)}
-.lbl{font-size:14px;font-weight:700;color:var(--navy)}
-.banner{margin:14px 0 0;padding:10px 14px;border-radius:12px;font-size:15px;background:var(--orgs)}
-.banner.me{background:var(--soft)}
-main{padding:18px 0 40px}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin:0 0 16px;padding:0;list-style:none}
-.steps li{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:center}
-.steps li b{flex:none;width:52px;height:52px;border-radius:10px;display:grid;place-items:center;font-family:Jua,sans-serif;font-weight:400;font-size:15px;line-height:1.1;text-align:center}
-.steps li:nth-child(1) b{background:var(--org);color:#fff}
-.steps li:nth-child(2) b{background:var(--orgs)}
-.steps li:nth-child(3) b{background:var(--soft);border:1px solid var(--line)}
-.steps li span{font-size:15px;line-height:1.4}
-.steps li span strong{display:block;font-family:Jua,sans-serif;font-weight:400;font-size:20px;color:var(--navy)}
-.sheet{background:var(--card);border:1.5px solid var(--navy);border-radius:16px;padding:clamp(12px,2.5vw,22px)}
-.sheet+.sheet{margin-top:16px}
+.bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:12px 0}
+.steps{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.steps button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;min-height:40px;font-size:15px}
+.steps button b{color:var(--org);margin-right:4px}
+.steps button[aria-current=step]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.steps button[aria-current=step] b{color:#ffc9b3}
+.steps button.done{border-color:var(--grn)}
+.save{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mute)}
+.save button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:4px 12px;min-height:36px;font-size:14px}
+.save button[aria-pressed=true]{background:var(--grns);border-color:var(--grn);color:var(--ink)}
+.sheet{background:var(--card);border:1.5px solid var(--navy);border-radius:18px;padding:clamp(16px,3vw,28px);margin:0 0 18px}
 .shead{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;justify-content:space-between;margin-bottom:12px}
-.shead h2{font-size:clamp(26px,4.5vw,36px);color:var(--navy)}
-.shead h2 em{font-style:normal;color:var(--org)}
-.meter{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--mute)}
-.meter i{display:block;width:120px;height:10px;background:var(--soft);border-radius:5px;overflow:hidden}
-.meter i u{display:block;height:100%;background:var(--org)}
-.meter b{color:var(--org);font-family:Jua,sans-serif;font-weight:400;font-size:20px}
-.mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;aspect-ratio:1;max-width:660px;margin:0 auto}
-.mblk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;border:0;padding:2px;background:var(--line);border-radius:8px}
-.mblk[aria-pressed=true]{outline:4px solid var(--org);outline-offset:1px}
-.mc{background:var(--card);display:grid;place-items:center;text-align:center;font-size:clamp(8px,1.6vw,13px);line-height:1.2;padding:2px;overflow:hidden;word-break:keep-all;overflow-wrap:anywhere;white-space:pre-line}
-.mc.s{background:var(--orgs);font-weight:700}
-.mc.m{background:var(--org);color:#fff;font-weight:700}
-.mnote{text-align:center;font-size:14px;color:var(--mute);margin:10px 0 0}
-.mlbl{text-align:center;margin:16px 0 0;font-family:Jua,sans-serif;font-size:21px;color:var(--navy)}
-.medit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:540px;margin:10px auto 0}
-.medit textarea{width:100%;min-height:88px;font-size:16px;text-align:center;padding:8px 4px;border-radius:10px;resize:none;border:1.5px solid var(--line);background:var(--card)}
-.medit .s textarea{background:var(--orgs);font-weight:700}
-.medit .m textarea{background:var(--org);color:#fff;font-weight:700}
-.medit .m textarea::placeholder{color:#fff}
-.medit textarea.tgt{border-color:var(--org);border-width:2.5px}
-.medit textarea[readonly]{cursor:default}
-.medit .mcell{width:100%;min-height:88px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);font-size:15px;display:grid;place-items:center;padding:6px 4px;text-align:center;word-break:keep-all;overflow-wrap:anywhere;white-space:pre-line;line-height:1.3}
-.medit .mcell.s{background:var(--orgs);font-weight:700}
-.medit .mcell.m{background:var(--org);color:#fff;font-weight:700}
-.medit .mcell .ph{color:var(--mute);opacity:.6;font-weight:400}
-.medit .mcell.m .ph{color:#fff;opacity:.75}
-.medit .mcell.tgt{outline:3px solid var(--org);outline-offset:2px;border-color:var(--org)}
-.medit button.mcell:disabled{cursor:default;opacity:.7}
-.picker{max-width:720px;margin:16px auto 0;border:2px dashed var(--org);border-radius:14px;padding:14px}
-.picker h3{font-size:21px;color:var(--navy)}
-.picker h3 em{font-style:normal;color:var(--org)}
-.picker p{margin:2px 0 10px;font-size:14px;color:var(--mute)}
-.chips button[aria-pressed=true]{background:var(--org);color:#fff;border-style:solid;opacity:1}
-.own{display:block;margin-top:14px}
-.own input{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:4px;background:var(--card)}
-.ideas{max-width:720px;margin:16px auto 0;border-top:1px dashed var(--line);padding-top:14px}
-.ideas h3{font-size:21px;color:var(--navy)}
-.ideas p{margin:2px 0 10px;font-size:14px;color:var(--mute)}
-.cats{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
-.cats button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;min-height:44px;font-weight:700;font-size:15px}
-.cats button[aria-pressed=true]{background:var(--navyf);color:#fff;border-color:var(--navyf)}
+.coach{background:var(--orgs);border-radius:14px;padding:12px 16px;margin:0 0 14px}
+.coach b{color:var(--orgd)}
+.coach.navy{background:var(--navy);color:#fff}.coach.navy b{color:#ffc9b3}
+.note{color:var(--mute);font-size:15px;margin:6px 0}
+.lbl{display:block;font-weight:700;font-size:15px;color:var(--navy);margin:14px 0 6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px}
+.opts button,.chip{border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:10px 14px;min-height:48px;text-align:left;line-height:1.35}
+.opts button small{display:block;color:var(--mute);font-size:13px}
+.opts button[aria-pressed=true],.chip[aria-pressed=true]{border:2px solid var(--org);background:var(--orgs)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chips button{border:1.5px dashed var(--org);background:var(--card);border-radius:12px;padding:8px 12px;min-height:44px;font-size:15px}
-.chips button:hover{background:var(--orgs)}
-.chips button.used{border-style:solid;opacity:.45}
-.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 0}
-.btn{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 16px;min-height:44px;font-weight:700}
+.chip{padding:6px 12px;min-height:40px;font-size:15px;border-radius:999px}
+.chip.dash{border-style:dashed;border-color:var(--org)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.btn{border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:9px 16px;min-height:44px;font-weight:700}
 .btn.o{background:var(--org);border-color:var(--org);color:#fff}
-.note{font-size:14px;color:var(--mute);margin:8px 0 0}
-.dlg{margin-top:10px;display:none;gap:8px;align-items:center;flex-wrap:wrap;background:var(--orgs);padding:10px;border-radius:12px}
-.dlg.on{display:flex}
-.ch{display:grid;gap:10px}
-.chr{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr);gap:8px 14px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px}
-@media(max-width:640px){.chr{grid-template-columns:minmax(0,1fr)}}
-.chr .t{display:flex;align-items:center;gap:8px}
-.chr .t b{flex:none;width:34px;height:34px;border-radius:50%;background:var(--org);color:#fff;display:grid;place-items:center;font-family:Jua,sans-serif;font-weight:400;font-size:19px}
-.chr .t input{font-weight:700}
+.btn.n{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.s{font-weight:500;font-size:15px;min-height:38px;padding:5px 12px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.qbox{border:1.5px dashed var(--org);border-radius:16px;padding:16px}
+.qnum{font-size:14px;color:var(--mute)}
+.qtext{font-family:Jua,sans-serif;font-size:clamp(22px,3.4vw,28px);color:var(--navy);margin:4px 0 12px;line-height:1.3}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:4px 20px}
+.goalcard{background:var(--navy);color:#fff;border-radius:16px;padding:14px 18px;margin-top:14px}
+.goalcard b{color:#ffc9b3}
+.goalcard .btn{color:var(--ink)}
+.btn{white-space:nowrap}
+.chk{display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-size:16px}
+.chk input{width:22px;height:22px;flex:none;margin-top:2px}
+.warn{border-color:var(--org)!important;background:var(--orgs)}
+/* 만다라트 */
+.m3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:520px;margin:0 auto}
+.tile{word-break:keep-all;aspect-ratio:1.25;border:1.5px solid var(--line);background:var(--card);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6px;font-weight:700;font-size:clamp(13px,2.2vw,16px);line-height:1.25;position:relative}
+.tile small{font-weight:500;color:var(--mute);font-size:12px}
+.tile.area{background:var(--orgs)}
+.tile.on{border:2.5px solid var(--org)}
+.tile.ctr{background:var(--orgd);color:#fff;border-color:var(--orgd)}
+.tile.ctr small{color:#ffe1d4}
+.tile .bdg{position:absolute;top:4px;right:6px;font-size:12px;color:var(--orgd)}
+.zoom{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px;margin-top:18px;align-items:start}
+@media(max-width:760px){.zoom{grid-template-columns:minmax(0,1fr)}}
+.m3.sm{max-width:380px}
+.m3.sm .tile{aspect-ratio:1;font-weight:500;font-size:14px}
+.tile.sel{outline:3px solid var(--navy);outline-offset:-3px}
+.tile.star{background:var(--yel)}
+.tile.empty{color:var(--mute);font-weight:400;border-style:dashed}
+.m9{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:720px;margin:0 auto}
+.b9{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--line);border:1.5px solid #9fb0c3;border-radius:8px;padding:2px}
+.b9.c{border:2.5px solid var(--orgd)}
+.c9{background:var(--card);aspect-ratio:1.15;display:flex;align-items:center;justify-content:center;text-align:center;font-size:clamp(9px,1.35vw,13px);line-height:1.2;padding:2px;border-radius:4px;word-break:keep-all}
+.c9.a{background:var(--orgs);font-weight:700}
+.c9.g{background:var(--orgd);color:#fff;font-weight:700}
+.c9.s{background:var(--yel);font-weight:700}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th{background:var(--navy);color:#fff;text-align:left;padding:8px 10px;font-weight:500}
+.tbl td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top}
+.tbl td:first-child{font-weight:700;white-space:nowrap}
+.scroll{overflow-x:auto}
+/* 주간 */
 .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
-.day{border:1.5px solid var(--line);background:var(--card);border-radius:10px;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;line-height:1.1;padding:2px}
-.day svg{width:22px;height:22px;fill:none;stroke:var(--line);stroke-width:1.6}
-.day.on{background:var(--yel);border-color:#e0a400}
-.day.on svg{fill:#f5b400;stroke:#c98a00}
-.chsum{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:12px;font-size:15px;color:var(--mute)}
-.chsum b{display:block;font-family:Jua,sans-serif;font-weight:400;font-size:34px;color:var(--org);line-height:1.1}
-.adult{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin:0;padding:0;list-style:none}
-.adult li{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.5}
-.adult li strong{display:block;font-family:Jua,sans-serif;font-weight:400;font-size:19px;color:var(--navy);margin-bottom:2px}
-footer{font-size:13px;color:var(--mute);text-align:center;padding:0 16px 30px}
-@media(prefers-reduced-motion:no-preference){.day,.chips button{transition:background .12s}}
-@media print{.seg,.who,.ideas,.tools,.banner,.steps{display:none}}
+.day{border:1.5px solid var(--line);background:var(--card);border-radius:10px;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;line-height:1.15;padding:2px}
+.day b{font-size:16px}
+.day.busy{background:var(--soft);border-color:var(--navy)}
+.day.rest{background:var(--grns);border-color:var(--grn)}
+.day[aria-pressed=true]{background:var(--org);border-color:var(--org);color:#fff}
+.item{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:12px}
+.item h3{font-size:20px;color:var(--navy)}
+.promise{background:var(--yel);border-radius:14px;padding:14px 18px;font-size:18px;margin-top:14px}
+.logrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
+.lg{display:flex;gap:4px;flex-wrap:wrap}
+.lg button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:4px 12px;min-height:38px;font-size:14px}
+.lg button[aria-pressed=true].d{background:var(--grn);border-color:var(--grn);color:#fff}
+.lg button[aria-pressed=true].m{background:var(--yel);border-color:#c9a400}
+.lg button[aria-pressed=true].r{background:var(--soft);border-color:var(--navy)}
+.sum{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:10px;font-size:15px}
+.sum b{font-size:20px;color:var(--navy)}
+.dlg{background:var(--orgs);border-radius:12px;padding:10px 12px;margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;margin-bottom:16px}
+.ex button{border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:12px 16px;text-align:left;line-height:1.35}
+.ex button b{font-family:Jua,sans-serif;font-weight:400;font-size:21px;color:var(--navy);display:block}
+.ex button small{color:var(--mute)}
+.ex button[aria-pressed=true]{border:2px solid var(--org);background:var(--orgs)}
+.prog{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--mute)}
+.prog i{display:block;width:120px;height:10px;background:var(--soft);border-radius:99px;overflow:hidden}
+.prog u{display:block;height:100%;background:var(--org)}
+footer{color:var(--mute);font-size:14px;padding:10px 0 40px}
+.sr{position:absolute;left:-9999px}
+@media print{header.top,.bar,.btns,.btn,.noprint{display:none!important}body{background:#fff}.sheet{border:0;padding:0}}
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <div>
-      <h1>어린이 <span>만다라트</span></h1>
-      <p>가운데에 꿈 하나, 둘레에 도와줄 8가지, 바깥에 내가 할 작은 행동을 써요.</p>
-    </div>
-    <div class="seg" role="group" aria-label="보기 방식">
-      <button id="mEx" type="button" data-mode="ex">예시 보기</button>
-      <button id="mMe" type="button" data-mode="me">실습하기</button>
-    </div>
-  </div>
-</header>
+<header class="top"><div class="wrap">
+ <div><h1>어린이 <span>만다라트</span></h1><p>목표 하나를 이번 주 약속으로. 내가 고르고, 내가 해 보고, 내가 고쳐요.</p></div>
+ <div class="seg" role="group" aria-label="화면 고르기"><button type="button" data-act="tab" data-v="go" id="tabGo">시작하기</button><button type="button" data-act="tab" data-v="ex" id="tabEx">예시 보기</button></div>
+</div></header>
 <div class="wrap">
-  <div id="who"></div>
-  <main id="main" aria-live="polite">불러오는 중…</main>
+ <div class="bar noprint" id="bar"></div>
+ <main id="app"></main>
+ <footer>점수나 등급을 매기지 않아요. 답은 건너뛰거나 언제든 바꿀 수 있어요. · <a href="v1/">예전 만다라트</a></footer>
 </div>
-<footer><span id="ftSave">쓴 내용은 이 기기(브라우저)에만 저장돼요.</span> 예시 친구 하늘·하준·지아는 설명을 위해 지어낸 인물이에요.</footer>
-
 <script>
-{
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+"use strict";
+/* ===================== 데이터 ===================== */
 const POS=[0,1,2,3,5,6,7,8];
-const mkMan=(main,subs)=>{const S=Array(9).fill(""),A=Array.from({length:9},()=>Array(9).fill(""));subs.forEach((s,k)=>{S[POS[k]]=s[0];s[1].forEach((x,j)=>A[POS[k]][POS[j]]=x)});return{main,subs:S,act:A}};
 const DOW=["월","화","수","목","금","토","일"];
-const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>';
+const BAND={low:"1~3학년",high:"4~6학년"};
 
-/* ---------- 예시 친구 ---------- */
-const EX={
-haneul:{name:"하늘",grp:"low",type:"국영수 중심",tag:"초2",line:"받아쓰기·구구단·파닉스 자신감",
- man:mkMan("2학년\n국영수 자신감 쑥쑥",[
-  ["국어 쓰기\n받아쓰기 100점",["매일 받아쓰기 10문장","틀린 글자 3번 쓰기","금요일에 미리 시험","헷갈리는 글자 카드","일기 3줄 쓰기","칸 공책에 또박또박","엄마께 불러 달라기","100점 스티커 붙이기"]],
-  ["국어 읽기\n책과 친해지기",["잠자기 전 책 1권","소리 내어 읽기","모르는 낱말 동그라미","읽은 책 한 줄 느낌","책 제목 기록장","도서관 가는 날 정하기","재미있는 문장 밑줄","가족과 책 이야기"]],
-  ["수학 계산\n구구단 척척",["하루에 한 단씩","구구단 노래 부르기","거꾸로 외우기","연산 문제집 2쪽","8단·7단 한 번 더","가족 퀴즈 내기","틀린 곱셈 다시 풀기","다 외우면 상장"]],
-  ["수학 생각\n문장제 풀기",["문제를 소리 내어 읽기","중요한 숫자 동그라미","그림으로 그려 보기","네모 문제 1장","식 쓰고 답 쓰기","틀린 이유 말해 보기","개념 말로 설명하기","시계·길이 문제 연습"]],
-  ["영어 소리\n파닉스",["파닉스 소리 따라하기","알파벳 바르게 쓰기","영어 노래 1곡","소리 나는 대로 읽기","영어 영상 10분","단어 소리 카드","Hello로 인사하기","배운 소리 엄마께 퀴즈"]],
-  ["영어 낱말\n그림책",["영어 그림책 1권","단어 3개 그림 그리기","같은 책 3번 읽기","읽은 책 개수 세기","좋아하는 문장 따라 쓰기","단어 빙고 놀이","책 속 단어 찾기","주말 단어 퀴즈"]],
-  ["스스로 공부 습관",["숙제 먼저 하고 놀기","알림장 먼저 보기","책가방 스스로 챙기기","책상 정리 5분","할 일 3개 쓰기","끝나면 체크하기","9시 30분에 잠자기","7시에 일어나기"]],
-  ["마음 · 몸 튼튼",["“할 수 있어!” 말하기","틀려도 다시 해보기","나에게 칭찬 한 마디","어려우면 도와달라기","줄넘기 100번","밥 골고루 먹기","바깥 놀이 30분","친구에게 먼저 인사"]]]),
- ch:{t:["받아쓰기 10문장","구구단 한 단 외우기","잠자기 전 책 1권"],st:[[1,1,0,1,1,0,0],[1,1,1,1,0,1,0],[1,0,1,1,1,1,1]]}},
-hajun:{name:"하준",grp:"high",type:"국영수사과 중심",tag:"초5",line:"EBS·최상위S·영단어 20개",
- man:mkMan("5학년\n국영수사과 근육",[
-  ["국어\n독해 · 어휘",["독해력 문제집 1지문","한 단락 한 문장 요약","EBS 만점왕 국어 1강","글의 중심 문장 찾기","어휘 문제집 1장","처음 본 한자어 정리","한자 급수 6급 준비","주 2권 읽고 독서록"]],
-  ["수학 개념\n분수 · 소수",["EBS 만점왕 수학 1강","디딤돌 기본+유형 2쪽","약분·통분 말로 설명","최대공약수 vs 최소공배수","연산 문제집 2쪽","분수 그림으로 그리기","단원 끝 확인 시험","공식 대신 원리 쓰기"]],
-  ["수학\n서술형 · 심화",["서술형 문제집 1장","문제해결의 길잡이 2쪽","최상위S 2문제 도전","쎈 B단계 2쪽","풀이 과정 끝까지 쓰기","오답 노트 1문제","틀린 이유 한 줄","주말 오답만 다시"]],
-  ["영어 단어\n20개 외우기",["영단어 20개 외우기","20개 백지 시험","틀린 단어 3번 쓰기","주말 누적 단어 시험","예문 1개씩 만들기","단어장 소리 내어 읽기","100개마다 스티커","중학 영단어 미리 보기"]],
-  ["영어\n독해 · 문법",["리딩 1지문","한 문장씩 해석","영문법 문제집 2쪽","틀린 문법 이유 쓰기","EBS 만점왕 영어 1강","같은 지문 소리 내어 읽기","영어 영상 20분","영어 일기 2문장"]],
-  ["사회\nEBS 만점왕",["EBS 만점왕 사회 1강","만점왕 문제 풀기","수업 날 10분 다시 읽기","핵심 낱말 형광펜","지도·그래프 읽기","단원평가 풀기","뉴스 1개 연결하기","가족에게 설명하기"]],
-  ["과학\nEBS 만점왕",["EBS 만점왕 과학 1강","만점왕 문제 풀기","실험 과정 순서도","“왜?” 질문 1개","헷갈리는 용어 비교표","그래프 해석 연습","관찰 일기","단원평가 풀기"]],
-  ["스스로 계획\n마음 · 생활",["일요일에 주간 계획","오늘 할 일 3개","시간 대신 양으로","끝나면 체크","폰 30분 약속","노력한 점 칭찬","10시에 잠자기","운동 주 3회"]]]),
- ch:{t:["최상위S 2문제 + 오답 노트","영단어 20개 + 백지 시험","EBS 만점왕 사회·과학 1강"],st:[[1,1,1,0,1,1,0],[1,0,1,1,0,0,0],[1,1,1,1,0,1,1]]}},
-jia:{name:"지아",grp:"high",type:"전과목",tag:"초6",line:"국영수사과·한국사 고르게",
- man:mkMan("6학년\n모든 과목 고르게",[
-  ["국어",["교과서 한 단락 한 문장 요약","독해력 문제집 1지문","처음 본 한자어 정리","주어·서술어·목적어 설명","독서록 3줄","주 2권 읽기","글쓰기 주 1편","소리 내어 막힘없이 읽기"]],
-  ["영어",["리딩 1지문","영단어 20개 + 백지 시험","문법 1과","문장 통째로 따라 쓰기","영어 영상 20분","영어 일기 3문장","틀린 문법 이유 쓰기","중학 영단어 미리 보기"]],
-  ["수학",["분수·소수 나눗셈 개념","비와 비율 말로 설명","디딤돌 응용 2쪽","오답 노트 1문제","서술형 문제집 1장","최상위S 2문제 도전","네모 문제 = 방정식 준비","단원 끝 확인 시험"]],
-  ["사회",["수업 날 10분 다시 읽기","핵심 낱말 형광펜","지도·그래프 읽기","EBS 만점왕 1강","단원평가 풀기","뉴스 1개 연결하기","한 단원 마인드맵","가족에게 설명하기"]],
-  ["한국사",["시대 순서 연표 만들기","인물 카드 1장","5학년 역사 단원 복습","역사 만화·책 1권","사건 원인→결과 쓰기","박물관·유적지 가기","시대별 핵심 낱말","한능검 기본 기출 10문제"]],
-  ["과학",["“왜?” 질문 1개","실험 과정 순서도","교과서 여백에 뜻 쓰기","그래프 해석 연습","EBS 만점왕 1강","관찰 일기","단원평가 풀기","헷갈리는 용어 비교표"]],
-  ["스스로 계획",["일요일에 주간 계획","오늘 할 일 3개","플래너 스스로 쓰기","시간 대신 양으로","끝나면 체크","점수를 기록하는 습관","못 한 일 이유 쓰기","하루 돌아보기 1줄"]],
-  ["마음 · 생활",["어제의 나와 비교","노력한 점 칭찬","불안하면 할 일 1개만","모르는 건 질문하기","10시 30분에 잠자기","폰 1시간 약속","운동 주 3회","감사 일기 1줄"]]]),
- ch:{t:["사회·과학 수업 날 10분 다시 읽기","한국사 연표 1시대씩","영단어 20개 + 백지 시험"],st:[[1,1,0,1,1,0,0],[1,0,1,0,1,1,0],[1,1,1,1,1,0,1]]}}
-};
-const GRP=[["low","저학년 (1~3학년)"],["high","고학년 (4~6학년)"]];
-
-/* ---------- 실습 틀 ---------- */
-const TPL=[
- ["low","저학년 · 국영수 중심",["국어 읽기","국어 쓰기","수학 계산","수학 생각","영어 소리","영어 낱말","공부 습관","마음 · 몸"]],
- ["highK","고학년 · 국영수사과 중심",["국어 독해 · 어휘","수학 개념","수학 서술형 · 심화","영어 단어","영어 독해 · 문법","사회","과학","계획 · 마음"]],
- ["highA","고학년 · 전과목",["국어","영어","수학","사회","한국사","과학","스스로 계획","마음 · 생활"]],
- ["none","빈 칸에서 시작",[]]
+/* 동기 탐색 네 질문 (기획안 02) */
+const QS=[
+ {k:"mot",t:"① 동기",low:"어떨 때 공부가 하고 싶어져요?",high:"최근 공부할 때 가장 큰 힘이 된 건 무엇인가요?",
+  o:[["cur","새로운 게 궁금해요"],["up","전보다 나아지고 싶어요"],["see","누가 알아주면 좋아요"],["tog","같이 하면 좋아요"],["fear","혼날까 봐 해요"],["dk","아직 잘 모르겠어요"]]},
+ {k:"blk",t:"② 막힘",low:"어느 때 가장 힘들어요?",high:"지난주에 어디서 자주 막혔나요?",
+  o:[["start","무엇부터 할지 모르겠어요","시작·순서"],["focus","하다가 집중이 끊겨요","집중 끊김"],["und","이해가 어려워요","이해가 어려움"],["mem","하고 나면 기억이 안 나요","기억이 안 남"],["worry","틀릴까 봐 걱정돼요","실수·평가 걱정"],["tired","피곤하고 할 일이 많아요","피곤함·일정 과다"]]},
+ {k:"conf",t:"③ 자신감",low:"한 가지만 해 본다면 어떤 마음이에요?",high:"작은 과제 하나를 해낼 자신이 어느 정도 있나요?",
+  o:[["tog","같이 시작하면 할 수 있어요"],["hint","힌트 하나면 할 수 있어요"],["solo","혼자 해 볼래요"],["worry","아직 걱정돼요"]]},
+ {k:"pref",t:"④ 선호",low:"어떻게 하면 더 재미있을까요?",high:"어떤 방식으로 공부해 보고 싶나요?",
+  o:[["p","그림으로 그려요"],["t","말로 설명해요"],["q","퀴즈·게임처럼"],["w","누구랑 같이"],["r","쓰고 기록해요"],["m","몸을 움직이며"]]}
 ];
+const MOT={cur:["이번 주에 알아내고 싶은 건 뭐야?","궁금한 질문을 하나 세우거나 결과를 예상해 보는 방법을 먼저 보여 줄게요."],
+ up:["지난번보다 한 걸음 더 한다면 어디까지야?","돌아보기에서 지난주와 이번 주 결과를 나란히 볼 수 있어요."],
+ see:["누가 어떤 걸 알아봐 주면 좋겠어?","노력을 보여 줄 기록을 남기고, 보여 줄 사람을 정해요."],
+ tog:["같이 하는 사람은 어디까지 도와주면 돼?","번갈아 하기, 설명 들어 주기 같은 방법을 먼저 보여 줄게요."],
+ fear:["부담을 덜려면 무엇부터 줄이면 좋을까?","비교나 점수는 보여 주지 않고, 아주 작은 시도부터 골라요."],
+ dk:["하나만 맛본다면 어떤 게 덜 부담스러워?","한 번 해 본 뒤에 목표를 다시 골라도 괜찮아요."]};
+const MODE={tog:"같이 시작",hint:"힌트 1개",solo:"혼자 먼저",worry:"같이 시작"};
+const MODEDESC={"같이 시작":"첫 단계를 어른과 함께 해 보고 시작해요.","힌트 1개":"막히면 힌트 하나만 받아요.","혼자 먼저":"내가 먼저 해 보고 확인받아요."};
+/* 막힌 장면 → 먼저 추천할 영역 (기획안 05) */
+const BLK={start:[15,"무엇부터 할지 고민돼서 첫 할 일을 고르는 방법을 가져왔어."],focus:[16,"잠깐 집중하고 돌아오는 방법을 골라 볼래?"],
+ und:[null,"말뜻이 어렵니, 다음 단계가 어렵니?"],mem:[18,"답을 보지 않고 한 번 떠올려 보는 건 어때?"],
+ worry:[19,"틀려도 다시 시작할 수 있는 작은 일부터 골라 보자."],tired:[20,"쉴 시간부터 정하고, 바쁜 날에는 어디까지 할지 골라 보자."]};
+const UND=[["2","말뜻이 어려워요",2],["17","다음 단계가 어려워요",17]];
 
-/* ---------- 아이디어 카드 ---------- */
-const MAINIDEAS=["국영수 자신감 쑥쑥","단원평가 90점","받아쓰기·구구단 척척","책 100권 읽기","영어책 혼자 읽기","분수·소수 자신감","최상위S 끝까지 풀기","영단어 1000개","한능검 기본 합격","모든 과목 고르게","중학교 가기 전 공부 근육","스스로 공부하는 나","건강하고 즐거운 한 해"];
-const SUBIDEAS=["국어 읽기","국어 쓰기","국어 독해","국어 어휘 · 문법","수학 계산","수학 개념","수학 문제 해결","수학 서술형 · 심화","영어 소리 · 파닉스","영어 독해","영어 단어 · 문법","사회","한국사","과학","중학교 준비","책 읽기 습관","스스로 공부 습관","마음 튼튼","몸 튼튼","스마트폰 약속","친구 · 가족 사이좋게"];
-const IDEAS=[
- ["국어",["매일 책 10쪽 읽기","소리 내어 읽기","모르는 낱말 사전 찾기","일기 3줄 쓰기","받아쓰기 10문장","한 단락 한 문장 요약","독해 문제집 1장","낱말 카드 만들기","처음 본 한자어 정리","주어·서술어 설명하기","EBS 만점왕 국어 1강","독해력 문제집 1지문","어휘 문제집 1장","한자 급수 6급 준비"]],
- ["수학",["연산 문제집 2쪽","구구단 거꾸로 외우기","틀린 문제 다시 풀기","네모 문제 풀기","문장제 문제 1장","개념을 말로 설명하기","분수 그림으로 그리기","단원 끝 확인 시험","심화 1문제 도전","틀린 이유 한 줄","EBS 만점왕 수학 1강","디딤돌 기본+유형 2쪽","서술형 문제집 1장","문제해결의 길잡이 2쪽","최상위S 2문제 도전","쎈 B단계 2쪽","오답 노트 1문제"]],
- ["영어",["영어 단어 5개","영어 그림책 1권","파닉스 소리 따라하기","영어 노래 1곡","영어 일기 1문장","리딩 1지문","문장 따라 쓰기","영어 영상 10분","백지 단어 시험","문법 1과","영단어 20개 외우기","20개 백지 시험","틀린 단어 3번 쓰기","영문법 문제집 2쪽","EBS 만점왕 영어 1강","중학 영단어 미리 보기"]],
- ["사회",["EBS 만점왕 사회 1강","만점왕 문제 풀기","수업 날 10분 다시 읽기","핵심 낱말 형광펜","교과서 여백에 뜻 쓰기","지도·그래프 읽기","단원평가 풀기","뉴스 1개 연결하기","가족에게 설명하기"]],
- ["한국사",["시대 순서 연표 만들기","인물 카드 1장","역사 책·만화 1권","사건 원인→결과 쓰기","박물관·유적지 가기","시대별 핵심 낱말","한국사 퀴즈 10문제","한능검 기본 기출 10문제"]],
- ["과학",["EBS 만점왕 과학 1강","만점왕 문제 풀기","“왜?” 질문 1개","실험 순서 그림 그리기","관찰 일기 쓰기","교과서 여백에 뜻 쓰기","헷갈리는 용어 비교표","단원평가 풀기"]],
- ["중학교 준비",["중학교 과목·시간표 알아보기","지필·수행평가 차이 알기","점수를 기록하는 습관","관심 진로 1개 찾아보기","플래너 스스로 쓰기","전과목 고르게 공부하기"]],
- ["생활",["9시 30분에 잠자기","7시에 일어나기","책가방 스스로 챙기기","책상 정리 5분","숙제 먼저 하기","할 일 목록 쓰기","폰 30분 약속","알림장 먼저 보기"]],
- ["마음·몸",["나에게 칭찬 한 마디","“할 수 있어!” 말하기","어제의 나와 비교","어려우면 도와달라기","감사한 일 1개 쓰기","틀려도 다시 해보기","줄넘기 100번","바깥 놀이 30분","친구에게 먼저 인사"]]
-];
-const CATKEY=[/국어|읽기|쓰기|독해|어휘|책/,/수학|계산|연산|구구단|분수/,/영어|파닉스/,/사회/,/한국사|역사/,/과학/,/중학|중등/,/습관|계획|생활|스스로|정리|폰/,/마음|몸|건강|친구|가족/];
-const catFor=s=>{const i=CATKEY.findIndex(r=>r.test(s||""));return i<0?null:i};
+/* 20개 영역 (기획안 04). 행동 앞 글자: p그림 t말 q퀴즈 w같이 r쓰기 m움직임 / e쉬운 시작 c확인 */
+const AREA={
+low:{1:["책 읽기","읽은 뒤 어떤 내용이 남았어?",["t:소리 내어 한 쪽 읽기","w:가족과 번갈아 읽기","p:좋아하는 장면 그리기","t:읽은 장면 하나 말하기","e:잠자기 전 그림책 1권","r:책 제목 기록장 쓰기","q:등장인물 퀴즈 내기","c:기억나는 것 1개 말하기"]],
+ 2:["낱말·속담","뜻을 몰라 멈춘 말이 있었어?",["pe:낱말에 별 그리기","p:그림으로 뜻 짐작","w:어른에게 뜻 물어보기","q:낱말 카드 퀴즈","t:속담 하나 뜻 말하기","r:낱말로 짧은 문장 쓰기","e:하루 낱말 1개 찾기","c:주말에 낱말 3개 다시 말하기"]],
+ 3:["받아쓰기","말이나 글로 표현할 때 어디가 어려워?",["e:받아쓰기 5문장","w:가족이 불러 주기","r:틀린 글자 3번 쓰기","p:헷갈리는 글자 카드","q:금요일에 미리 시험","t:소리 내어 또박또박 읽기","r:칸 공책에 바르게 쓰기","c:다시 써서 맞았나 확인"]],
+ 4:["내 생각 쓰기","네 생각을 덧붙일 수 있겠어?",["te:한 줄 느낌 말하기","r:일기 3줄 쓰기","p:그림일기 그리기","w:가족과 생각 나누기","q:좋다·싫다 이유 1개","r:‘왜냐하면’ 넣어 쓰기","e:한 문장만 쓰기","c:쓴 글 소리 내어 읽기"]],
+ 5:["수와 계산","수의 크기를 그림으로 보여 줄래?",["pe:수 모형 그림 그리기","m:바둑돌로 세어 보기","q:가족 계산 퀴즈","r:연산 문제집 2쪽","t:계산 방법 말로 설명","e:덧셈 5문제","w:같이 동전 세기","c:답을 거꾸로 검산"]],
+ 6:["구구단·나눗셈","계산하다 자주 멈추는 곳은 어디야?",["qe:하루 한 단 외우기","t:구구단 노래 부르기","q:거꾸로 외우기","p:묶음 그림으로 나눗셈","w:가족 퀴즈 내기","r:틀린 곱셈 다시 쓰기","m:걸으며 외우기","c:다 외우면 상장"]],
+ 7:["문장제 읽기","무얼 구하라는 문제였어?",["t:소리 내어 읽기","t:이야기 말하기","e:묻는 말 밑줄 긋기","r:필요한 수 찾기","q:중요한 말 찾기","p:그림으로 그리기","r:식 쓰기","c:답 옆에 단위 쓰기"]],
+ 8:["도형·규칙","그림이나 표로 바꾸면 어떨까?",["p:주변 도형 찾아 그리기","m:색종이로 접어 보기","q:다음 모양 맞히기","e:규칙 하나 말하기","r:표로 정리하기","w:가족과 규칙 놀이","t:모양 특징 설명","c:틀린 문제 다시 그리기"]],
+ 9:["영어 소리","눈으로 아는 말이 입으로도 나와?",["e:파닉스 소리 따라하기","m:영어 노래 1곡","t:소리 나는 대로 읽기","q:소리 맞히기 게임","w:Hello로 인사하기","p:소리 카드 그리기","r:알파벳 바르게 쓰기","c:배운 소리 어른께 퀴즈"]],
+ 10:["영어 낱말","이 말을 다른 상황에 쓸 수 있어?",["pe:단어 3개 그림 그리기","q:단어 빙고 놀이","t:단어 넣어 말해 보기","r:좋아하는 단어 따라 쓰기","w:가족과 단어 퀴즈","m:물건에 단어 붙이기","e:하루 단어 2개","c:주말 단어 퀴즈"]],
+ 11:["영어 그림책","어디까지 혼자 읽거나 들을 수 있어?",["e:영어 그림책 1권","t:같은 책 3번 읽기","p:책 속 장면 그리기","q:책 속 단어 찾기","w:어른과 번갈아 읽기","r:읽은 책 개수 세기","m:따라 읽으며 흉내","c:혼자 읽은 쪽 표시"]],
+ 12:["우리 동네·사회","생활 속에서 본 예가 있어?",["e:동네에서 본 것 말하기","p:우리 동네 지도 그리기","t:가족 직업 물어보기","w:장 보며 가게 찾기","q:교통 표지판 퀴즈","r:교과 낱말 3개 쓰기","m:동네 산책 관찰","c:배운 것 가족에게 설명"]],
+ 13:["자연·과학","예상과 실제가 어떻게 달랐어?",["t:“왜?” 질문 1개","p:관찰 그림 그리기","e:식물 보고 한 줄","q:예상하고 확인하기","r:관찰 일기 한 줄","m:밖에서 곤충 찾기","w:같이 실험해 보기","c:예상과 결과 비교"]],
+ 14:["궁금한 것 찾기","무엇이 궁금해?",["te:궁금한 것 1개 말하기","r:궁금 수첩 쓰기","p:알아낸 것 그리기","w:어른과 책 찾기","q:알아맞히기 퀴즈","m:도서관 가기","t:알아낸 것 발표","c:처음 생각과 비교"]],
+ 15:["혼자 시작하기","언제 무엇부터 하면 편할까?",["e:할 일 1개 고르기","r:할 일 3개 쓰기","p:할 일 그림 카드","w:시작 신호 정하기","t:“지금 시작!” 말하기","q:타이머 5분 도전","m:책상 정리 5분","c:끝나면 체크하기"]],
+ 16:["집중하기","집중이 끊기는 순간은 언제야?",["e:5분만 해 보기","q:타이머 놀이","m:하기 전 기지개","p:집중 그림표 칠하기","r:딴생각 메모","w:같이 조용히 하기","t:끝나고 한마디","c:몇 분 했는지 표시"]],
+ 17:["도움받기","어떤 힌트 하나가 있으면 좋겠어?",["te:“도와주세요” 말하기","w:힌트 하나 받기","p:모르는 곳 손가락 짚기","q:친구에게 물어보기","r:질문 쪽지 쓰기","e:어려운 곳 표시만 하기","t:어디까지 알았는지 말하기","c:도움 받고 다시 해 보기"]],
+ 18:["다시 해보기","다시 하면 어디를 바꿀 거야?",["e:틀린 문제 1개 다시","q:어제 한 것 퀴즈","t:답 안 보고 떠올리기","p:틀린 곳 색칠","r:다시 쓴 답 적기","w:같이 다시 보기","m:다음 날 한 번 더","c:맞았는지 확인"]],
+ 19:["틀려도 괜찮아","틀린 뒤 어떤 말이 듣고 싶어?",["te:“할 수 있어!” 말하기","t:나에게 칭찬 한마디","p:잘한 일 스티커","e:틀려도 다시 해 보기","w:어른께 노력 보여 주기","r:오늘 잘한 점 쓰기","q:실수 찾기 놀이","c:어제보다 나아진 점"]],
+ 20:["쉬고 돌아오기","언제 쉬면 다시 시작하기 편해?",["e:쉬는 시간 정하기","m:바깥 놀이 30분","m:줄넘기 100번","t:쉬고 나서 할 일 말하기","p:쉼표 카드 그리기","r:9시 30분에 잠자기","w:가족과 산책","c:쉬고 다시 했나 표시"]]},
+high:{1:["핵심·근거 찾기","읽은 뒤 어떤 내용이 남았어?",["e:한 단락 한 문장 요약","r:중심 문장 밑줄","t:읽은 내용 설명하기","p:글 구조 그림으로","q:근거 찾기 퀴즈","r:독해력 문제집 1지문","w:EBS 만점왕 국어 1강","c:요약 뒤 원문과 비교"]],
+ 2:["어휘·속담","뜻을 몰라 멈춘 말이 있었어?",["e:처음 본 낱말 표시","r:어휘 문제집 1장","t:한자어 뜻 풀어 말하기","q:낱말 퀴즈 10개","p:낱말 지도 그리기","r:한자 급수 6급 준비","t:속담을 상황에 써 보기","c:주말 낱말 다시 시험"]],
+ 3:["글쓰기·발표","말이나 글로 표현할 때 어디가 어려워?",["e:세 문장으로 말하기","r:글쓰기 주 1편","t:가족 앞 1분 발표","p:생각 지도 그리기","w:친구와 바꿔 읽기","r:‘왜냐하면’ 근거 쓰기","q:주장·근거 맞히기","c:소리 내어 읽고 고치기"]],
+ 4:["독서·생각 넓히기","네 생각을 덧붙일 수 있겠어?",["e:주 2권 읽기","r:독서록 3줄","t:책 이야기 나누기","p:인물 관계도 그리기","q:다음 장면 예상","w:가족 독서 시간","r:내 생각 한 줄 덧붙이기","c:예상과 실제 비교"]],
+ 5:["분수·소수 개념","수의 크기를 그림으로 보여 줄래?",["pe:분수 그림으로 그리기","t:약분·통분 말로 설명","w:EBS 만점왕 수학 1강","r:디딤돌 기본+유형 2쪽","q:크기 비교 퀴즈","m:수직선에 표시하기","t:공식 대신 원리 쓰기","c:단원 끝 확인 시험"]],
+ 6:["계산·검산","계산하다 자주 멈추는 곳은 어디야?",["e:연산 문제집 2쪽","r:거꾸로 검산하기","q:시간 재고 10문제","t:실수 이유 한 줄","p:틀린 자리 색칠","r:쎈 B단계 2쪽","w:가족과 계산 대결","c:검산 표시 남기기"]],
+ 7:["문장제·서술형","무얼 구하라는 문제였어?",["e:조건에 번호 붙이기","r:서술형 문제집 1장","r:문제해결의 길잡이 2쪽","p:표나 그림으로 바꾸기","t:풀이 과정 말로 설명","r:풀이 끝까지 쓰기","q:묻는 말 먼저 찾기","c:답이 조건에 맞나 확인"]],
+ 8:["심화·도형 추론","그림이나 표로 바꾸면 어떨까?",["q:최상위S 2문제 도전","e:심화 1문제 15분","p:도형 그려서 풀기","r:디딤돌 응용 2쪽","t:다른 풀이 말하기","m:접고 잘라 보기","w:친구에게 설명하기","c:막힌 곳 표시하고 질문"]],
+ 9:["영단어 떠올리기","눈으로 아는 말이 입으로도 나와?",["re:영단어 20개 외우기","q:20개 백지 시험","r:틀린 단어 3번 쓰기","t:단어장 소리 내어 읽기","p:단어 그림 카드","q:주말 누적 단어 시험","m:걸으며 외우기","c:다음 날 가리고 말하기"]],
+ 10:["영어 문장·문법","이 말을 다른 상황에 쓸 수 있어?",["e:예문 1개 만들기","r:영문법 문제집 2쪽","t:배운 문법 설명하기","r:틀린 문법 이유 쓰기","q:문장 순서 맞히기","p:문장 구조 그림","w:영어 일기 2문장","c:다시 고쳐 쓰기"]],
+ 11:["영어 독해·듣기","어디까지 혼자 읽거나 들을 수 있어?",["e:리딩 1지문","t:한 문장씩 해석","w:EBS 만점왕 영어 1강","m:영어 영상 20분","t:소리 내어 다시 읽기","p:줄거리 그림 그리기","r:읽은 지문 수 기록","c:줄거리 우리말로 말하기"]],
+ 12:["사회 개념","생활 속에서 본 예가 있어?",["w:EBS 만점왕 사회 1강","e:수업 날 10분 다시 읽기","p:지도·그래프 읽기","t:가족에게 설명하기","q:핵심 낱말 퀴즈","r:한 단원 마인드맵","r:뉴스 1개 연결하기","c:단원평가 풀기"]],
+ 13:["과학 탐구","예상과 실제가 어떻게 달랐어?",["t:용어로 설명하기","qe:결과 예상하기","c:다른 점 찾기","r:결과를 표로 쓰기","q:바꿀 조건 고르기","r:같은 조건 적기","p:관찰과 생각 구분","w:다음 질문 쓰기"]],
+ 14:["한국사 흐름","무엇이 궁금해? 어떤 순서로 일어났지?",["e:시대 순서 연표","p:인물 카드 1장","t:원인→결과 말하기","r:시대별 핵심 낱말","q:한능검 기본 기출 10문제","m:박물관·유적지 가기","w:역사책·만화 1권","c:연표 가리고 순서 말하기"]],
+ 15:["계획·시간","언제 무엇부터 하면 편할까?",["e:오늘 할 일 3개","r:일요일 주간 계획","t:시간 대신 양으로","r:플래너 스스로 쓰기","q:끝나면 체크","w:폰 30분 약속","p:하루 시간표 그리기","c:못 한 일 이유 쓰기"]],
+ 16:["집중·인강","집중이 끊기는 순간은 언제야?",["r:핵심 판서 한 줄 쓰기","q:멈추고 먼저 풀기","e:25분 하고 5분 쉬기","w:EBS 만점왕 과학 1강","t:강의 뒤 3줄 말하기","m:폰 다른 방에 두기","p:집중 시간 막대 칠하기","c:끝나고 문제 3개 풀기"]],
+ 17:["질문·도움","어떤 힌트 하나가 있으면 좋겠어?",["e:모르면 표시하기","t:질문 1개 만들어 묻기","r:질문 노트","w:친구에게 설명 듣기","p:막힌 곳 그림으로 보여 주기","q:힌트 1개만 받기","t:어디까지 알았는지 말하기","c:도움 받은 뒤 혼자 풀기"]],
+ 18:["오답·복습","다시 하면 어디를 바꿀 거야?",["c:교과서 근거 찾기","e:다음 날 떠올리기","r:오답 노트 1문제","q:주말 오답만 다시","t:틀린 이유 말하기","p:헷갈리는 용어 비교표","w:친구와 문제 바꿔 풀기","c:단원 끝 확인 시험"]],
+ 19:["자신감·도전","틀린 뒤 어떤 말이 듣고 싶어?",["e:어제의 나와 비교","t:노력한 점 칭찬","q:어려운 문제 1개 도전","r:잘한 점 기록","w:듣고 싶은 말 정하기","p:성장 그래프 그리기","t:불안하면 할 일 1개만","c:지난번보다 나아진 점"]],
+ 20:["휴식·회복","언제 쉬면 다시 시작하기 편해?",["e:쉬는 시간 먼저 정하기","r:10시에 잠자기","m:운동 주 3회","m:스트레칭 5분","t:바쁜 날 최소 행동 정하기","p:기분 날씨 그리기","w:가족과 산책","c:쉬고 다시 했나 표시"]],
+ 21:["중학교 준비","원하는 사람만 고르는 선택 영역이에요.",["e:중학교 과목·시간표 알아보기","r:지필·수행평가 차이 알기","q:중학 영단어 미리 보기","r:점수를 기록하는 습관","t:관심 진로 1개 찾아보기","t:고교학점제 이야기 듣기","w:전과목 고르게 공부하기","c:중1 첫 시험 미리 상상"]]}};
 
-/* ---------- 구글 시트로 보내기 ---------- */
+/* 학년군별 목표 7개 (각 목표 = 영역 8개) */
+const GOALS={
+low:[
+ {id:"l1",n:"긴 수학 문제 혼자 읽기",c:"묻는 말 찾기",a:[7,2,5,8,15,17,18,19],want:"긴 문제도 혼자 읽고 풀고 싶어요",p:"이번 주 두 번, 문장제 한 문제의 묻는 말에 밑줄 긋기",min:"묻는 말을 손가락으로 짚기"},
+ {id:"l2",n:"책과 친해지기",c:"책 즐겁게 읽기",a:[1,2,4,11,15,16,18,20],want:"혼자 책을 끝까지 읽고 싶어요",p:"이번 주 세 번, 한 쪽을 읽고 장면 하나 말하기",min:"그림만 보고 한 문장 말하기"},
+ {id:"l3",n:"받아쓰기 자신감",c:"받아쓰기 자신감",a:[3,2,1,4,15,18,19,17],want:"받아쓰기를 겁내지 않고 싶어요",p:"이번 주 두 번, 다섯 문장 미리 받아쓰기",min:"헷갈리는 낱말 두 개만 쓰기"},
+ {id:"l4",n:"구구단·계산 척척",c:"구구단 척척",a:[6,5,7,8,15,18,19,16],want:"구구단을 막힘없이 말하고 싶어요",p:"이번 주 세 번, 한 단을 거꾸로 외우기",min:"한 단을 한 번 말하기"},
+ {id:"l5",n:"영어 소리·낱말",c:"영어 소리 자신감",a:[9,10,11,2,15,16,18,19],want:"영어 낱말을 소리 내어 읽고 싶어요",p:"이번 주 두 번, 그림책 한 권 따라 읽기",min:"노래 한 곡 따라 부르기"},
+ {id:"l6",n:"자연·동네 궁금증 풀기",c:"궁금한 것 알아내기",a:[13,12,14,1,4,17,15,20],want:"궁금한 것을 직접 알아내고 싶어요",p:"이번 주 한 번, 궁금한 것 하나 찾아보고 말하기",min:"궁금한 것 하나 적기"},
+ {id:"l7",n:"스스로 공부 시작하기",c:"혼자 시작하기",a:[15,16,17,18,19,20,1,6],want:"어른이 말하기 전에 시작하고 싶어요",p:"이번 주 세 번, 간식 뒤 할 일 하나 먼저 하기",min:"책상에 책 펴 두기"}],
+high:[
+ {id:"h1",n:"과학·사회 개념 내 말로 설명",c:"과학 개념 설명하기",a:[13,18,12,2,3,15,16,17],want:"과학 시간에 내 말로 대답하고 싶어요",p:"2주 동안 매주 두 번, 책을 덮고 개념 하나를 예와 함께 말하기",min:"핵심 낱말만 말하고 표시하기"},
+ {id:"h2",n:"문장제·서술형 끝까지 풀기",c:"서술형 끝까지 풀기",a:[7,5,6,8,18,17,15,19],want:"서술형 문제를 끝까지 풀고 싶어요",p:"이번 주 두 번, 문장제 한 문제의 조건에 번호 붙이기",min:"묻는 말에 밑줄만 긋기"},
+ {id:"h3",n:"분수·소수 개념 잡기",c:"분수·소수 자신감",a:[5,6,7,8,18,15,17,19],want:"분수를 그림으로 설명하고 싶어요",p:"이번 주 두 번, 분수 하나를 그림으로 그리고 설명하기",min:"그림 하나만 그리기"},
+ {id:"h4",n:"영단어·영문장 자신감",c:"영단어 자신감",a:[9,10,11,18,15,16,19,2],want:"외운 단어가 입으로 바로 나오면 좋겠어요",p:"이번 주 세 번, 영단어 20개 외우고 백지 시험",min:"단어 5개만 가리고 말하기"},
+ {id:"h5",n:"읽고 내 말로 쓰기",c:"읽고 요약하기",a:[1,2,3,4,18,15,16,17],want:"글을 읽고 핵심을 말하고 싶어요",p:"이번 주 두 번, 한 단락 읽고 한 문장으로 요약",min:"중심 문장에 밑줄만 긋기"},
+ {id:"h6",n:"한국사 흐름 잡기",c:"한국사 흐름 잡기",a:[14,12,1,2,18,3,15,16],want:"한국사 순서를 이야기처럼 말하고 싶어요",p:"이번 주 두 번, 한 시대를 연표로 정리하기",min:"인물 한 명 말하기"},
+ {id:"h7",n:"스스로 계획·집중하기",c:"스스로 계획하기",a:[15,16,20,18,17,19,1,7],want:"내가 세운 계획대로 해 보고 싶어요",p:"이번 주 매일, 할 일 세 개 쓰고 체크하기",min:"할 일 하나만 쓰기"}]};
+
+/* 막연하거나 어른이 정해 준 목표 (기획안 03) */
+const VAGUE=[
+ {n:"수학 100점",o:[["계산이 틀려요","l4","h3","이번 주 두 번, 계산 다섯 문제를 풀고 거꾸로 검산하기"],["조건을 놓쳐요","l1","h2","이번 주 두 번, 문장제 한 문제의 조건에 번호 붙이기"],["설명이 어려워요","l1","h3","이번 주 두 번, 푼 문제 하나를 말로 설명하기"]]},
+ {n:"책 100권 읽기",o:[["혼자 읽기","l2","h5","이번 주 세 번, 한 쪽을 혼자 읽기"],["줄거리 말하기","l2","h5","이번 주 세 번, 한 쪽을 읽고 장면 하나 말하기"],["모르는 말 찾기","l2","h5","이번 주 두 번, 읽다가 모르는 말 하나 찾아보기"]]},
+ {n:"엄마가 단어를 외우래요",o:[["어제 단어 퀴즈","l5","h4","이번 주 두 번, 어제 단어 세 개를 가리고 말하기"],["그림 카드","l5","h4","이번 주 두 번, 단어 세 개를 그림 카드로 만들기"],["내 문장 만들기","l5","h4","이번 주 두 번, 내가 고른 단어로 문장 하나 만들기"]]},
+ {n:"잘 모르겠어요",o:[["듣기","l7","h7","오늘 한 번, 선생님이 읽어 주는 첫 줄 듣기"],["그리기","l7","h7","오늘 한 번, 하고 싶은 것 그림으로 그리기"],["같이 해 보기","l7","h7","오늘 한 번, 선생님과 첫 줄을 읽고 다음 방법 고르기"],["잠깐 쉬기","l7","h7","오늘은 쉬고, 다음 시간에 하나 골라 보기"]]}];
+
+const METHODS=[["t","말하기"],["p","그리기"],["q","퀴즈"],["r","쓰기"],["w","같이 하기"]];
+const CUES=["간식 먹고","학교 다녀와서","저녁 먹고","씻고 나서","자기 전"];
+const PLACES=["식탁","책상","거실","학원 가기 전"];
+const DSTATE={"":"비어 있음",busy:"바쁜 날",rest:"쉬는 날"};
+
+/* 예시 (기획안 06·07) */
+const EXAMPLES={
+low:{t:"초2 · 문제가 길면 어디부터 볼지 모르겠어요",sub:"지난번에는 어른이 묻는 말을 읽어 줬어요. 이번에는 아이가 직접 물음표 앞의 문장을 찾는 것이 목표예요.",
+ ans:["함께하기","낱말 뜻이 어려움","힌트가 필요함","그림 선호"],goal:"l1",
+ open:{7:["소리 내어 읽기","이야기 말하기","★묻는 말 밑줄 긋기","필요한 수 찾기","중요한 말 찾기","그림으로 그리기","식 쓰기","단위 쓰기"],2:["낱말에 별 그리기","그림으로 뜻 짐작","","","","","",""]},
+ rows:[["왜 이 순서인가요?","수학 문장제 목표의 7번을 그대로 두고, 말뜻이 어렵다는 답으로 2번을 앞으로 옮겼어요."],["첫 행동 후보","그림으로 그리기 / 묻는 말에 밑줄 긋기 / 답 옆에 단위 쓰기. 아이가 두 번째를 골랐어요."],["이번 주 약속","월·수 간식 뒤 식탁에서 문장제 한 문제의 묻는 말에 밑줄을 그어요. 힘든 날은 묻는 말을 손가락으로 짚어요."],["확인과 피드백","“네가 밑줄 친 곳을 읽어 줄래?” 어른은 답을 알려 주기 전에 아이가 직접 찾은 곳을 확인해요."]]},
+high:{t:"초5 · 강의를 볼 땐 아는데 덮으면 기억이 안 나요",sub:"지난번에는 강의를 끝까지 듣는 것으로 공부를 마쳤어요. 이번에는 책을 덮고 개념을 설명해 봐요.",
+ ans:["나아지는 게 좋아요","기억이 안 나요","혼자 해 볼래요","설명하는 게 좋아요"],goal:"h1",
+ open:{13:["결과 예상하기","바꿀 조건 고르기","같은 조건 적기","관찰과 생각 구분","결과를 표로 쓰기","다른 점 찾기","★용어로 설명하기","다음 질문 쓰기"],18:["","","","교과서 근거 찾기","","다음 날 떠올리기","",""],16:["","","","핵심 판서 한 줄 쓰기","멈추고 먼저 풀기","","",""]},
+ rows:[["왜 이 순서인가요?","사회·과학 중 과학을 골라 13번을 맨 앞에 놓고, 기억이 안 난다는 답으로 18번을 그 뒤에 놓았어요."],["첫 행동 후보","결과를 과학 용어로 설명하기 / 실험 전 결과 예상하기 / 예상과 다른 점 찾기. 첫 번째를 골랐어요."],["이번 주 약속","2주간 화·목 저녁 식사 뒤 책상에서 배운 개념 한 개와 예 한 개를 책 없이 말해요. 바쁜 날엔 핵심어만 말해요."],["확인과 피드백","설명한 뒤 책을 펴서 빠진 말을 확인해요. “지난번과 달리 오늘은 어떤 예가 바로 떠올랐어?”"]],
+ weeks:[["1주 차","개념과 예를 말함","운동 때문에 핵심어만 말함","목요일 약속을 금요일로 옮김"],["2주 차","개념과 예를 말함","휴식일로 지정","금요일에도 예를 들어 설명함"]]}};
+</script>
+<script>
+"use strict";
+/* ===================== 상태 ===================== */
+const KEY="kidMandalart2",SAVEKEY="kidMandalart2save",DEV_KEY="kidMandalartId";
+const blank=()=>({tab:"go",step:1,band:"",qi:0,q:{mot:"",blk:"",und:"",conf:"",pref:""},okNow:"",
+ goal:{id:"",vague:"",vo:"",want:"",why:"",now:"",method:"",what:"",min:"",center:"",weeks:"1",times:"2",chk:[false,false,false]},
+ core:[],names:{},acts:{},stars:[],extra:null,
+ plan:{days:["","","","","","",""],items:{}},weeks:[{log:{},helped:"",change:"",self:""}],wk:0,
+ who:{nick:"",grade:"",cls:""},ex:"low"});
+let S=blank();
+const U={zoom:null,cell:null,showAll:false,full:false,more:false,goalMore:false,swap:false,swapTo:null,reset:false,undo:[],msg:"",custom:false};
+let saveOn=false;
+try{saveOn=localStorage.getItem(SAVEKEY)==="1";if(saveOn){const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)S=Object.assign(blank(),s)}}catch(e){}
+const save=()=>{if(!saveOn)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const B=()=>S.band||"low";
+const A=id=>AREA[B()][id]||AREA.low[id];
+const nm=id=>S.names[id]||A(id)[0];
+const parse=s=>{const i=s.indexOf(":");return{f:s.slice(0,i),t:s.slice(i+1)}};
+const goalObj=()=>GOALS[B()].find(g=>g.id===S.goal.id)||null;
+const pickCap=()=>B()==="low"?2:3;
+const starCap=()=>B()==="low"?1:2;
+
+/* 추천 순서: 목표의 핵심 영역 → 막힘 영역 → 나머지 (중복은 한 번만, 아홉째부터 '다른 방법 보기') */
+function blockAreas(){const b=S.q.blk;if(!b)return[];if(b==="und")return S.q.und?[+S.q.und]:[];return[BLK[b][0]]}
+function baseAreas(){const g=goalObj();if(g)return g.a;
+ const core=S.core.length?S.core:[15];return[...core,17,18,19,15,16,20,1,7]}
+function areaOrder(){
+ if(S.areas&&S.areas.length===8)return S.areas;
+ const base=baseAreas(),core=goalObj()?[base[0]]:(S.core.length?S.core:[base[0]]);
+ const out=[];[...core,...blockAreas(),...base].forEach(x=>{if(x&&!out.includes(x))out.push(x)});
+ return out.slice(0,8)}
+function setAreas(){S.areas=null;S.areas=areaOrder().slice()}
+function otherAreas(){const cur=S.areas||[],base=baseAreas(),all=Object.keys(AREA[B()]).map(Number);
+ const nine=[...blockAreas(),...base].filter(x=>!cur.includes(x));
+ return[...new Set([...nine,...all.filter(x=>!cur.includes(x))])]}
+/* 행동 3개 순서: ① 선호 방식 ② 더 쉬운 시작 ③ 결과 확인 → 나머지 */
+function orderedActs(id){
+ const L=A(id)[2].map(parse),p=S.q.pref,out=[];
+ if(p){const a=L.find(x=>x.f.includes(p));if(a)out.push(a);
+  const e=L.find(x=>x.f.includes("e")&&!out.includes(x));if(e)out.push(e);
+  const c=L.find(x=>x.f.includes("c")&&!out.includes(x));if(c)out.push(c)}
+ L.forEach(x=>{if(!out.includes(x))out.push(x)});return out.map(x=>x.t)}
+const acts=id=>S.acts[id]||(S.acts[id]=Array(8).fill(""));
+const isStar=(id,t)=>S.stars.some(s=>s.a===id&&s.t===t);
+const skey=s=>s.a+"|"+s.t;
+const tried=()=>(S.areas||[]).filter(id=>acts(id).some(Boolean));
+const g=()=>S.goal;
+
+/* ===================== 읽어 주기 ===================== */
+function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="ko-KR";u.rate=.95;speechSynthesis.speak(u)}catch(e){}}
+
+/* ===================== 그리기 ===================== */
+const STEPN=["동기 탐색","목표 설정","만다라트","주간 계획","돌아보기"];
+function stepDone(n){
+ if(n===1)return!!S.band&&S.qi>=4;
+ if(n===2)return!!(g().center&&g().what);
+ if(n===3)return S.stars.length>0;
+ if(n===4)return S.stars.some(s=>(S.plan.items[skey(s)]?.d||[]).length);
+ if(n===5)return Object.keys(S.weeks[0].log).length>0;}
+function bar(){
+ $("tabGo").setAttribute("aria-pressed",S.tab==="go");$("tabEx").setAttribute("aria-pressed",S.tab==="ex");
+ $("bar").innerHTML=`${S.tab==="go"?`<ol class="steps">${STEPN.map((s,i)=>`<li><button type="button" data-act="step" data-v="${i+1}" class="${stepDone(i+1)?"done":""}"${S.step===i+1?' aria-current="step"':""}><b>${String(i+1).padStart(2,"0")}</b>${s}</button></li>`).join("")}</ol>`:"<span></span>"}
+ <div class="save"><span>이 기기에 저장</span><button type="button" data-act="save" aria-pressed="${saveOn}">${saveOn?"켜짐 · 내 기기":"꺼짐 · 같이 쓰는 기기"}</button></div>`}
+function render(){bar();const a=$("app");
+ a.innerHTML=S.tab==="ex"?exView():[null,v1,v2,v3,v4,v5][S.step]();
+ save()}
+
+/* ---------- 01 동기 탐색 ---------- */
+function v1(){
+ if(!S.band)return`<section class="sheet"><div class="shead"><h2>01 <em>동기 탐색</em></h2><span class="note">약 4분</span></div>
+  <div class="coach"><b>도입</b> 지난주에 공부가 조금이라도 잘됐던 날을 떠올려 볼까? 네가 뭘 잘하고 못하는지 점수를 매기지는 않아. 네가 편하게 시작할 방법을 같이 찾고 싶어.</div>
+  <p class="lbl">몇 학년이에요?</p><div class="opts">${Object.entries(BAND).map(([k,v])=>`<button type="button" data-act="band" data-v="${k}"><b>${v}</b><small>${k==="low"?"그림과 말로 천천히":"교과서·문제집과 연결해서"}</small></button>`).join("")}</div>
+  <p class="note">이름과 반은 쓰지 않아도 돼요. 3학년은 4~6학년 카드도 골라 볼 수 있어요.</p></section>`;
+ const fearish=S.q.mot==="fear"||S.q.conf==="worry";
+ if(S.qi>=4){
+  if(fearish&&S.okNow!=="yes")return`<section class="sheet"><div class="shead"><h2>01 <em>동기 탐색</em></h2></div>
+   <div class="qbox"><div class="qtext">지금 계획을 세워도 괜찮을까?</div><p class="note">걱정이 될 땐 쉬었다가 해도 괜찮아요. 오늘은 아주 작은 것 하나만 골라도 돼요.</p>
+   <div class="opts"><button type="button" data-act="okNow" data-v="yes">괜찮아요, 해 볼래요</button><button type="button" data-act="okNow" data-v="later" aria-pressed="${S.okNow==="later"}">조금 쉬었다 할래요</button></div>
+   ${S.okNow==="later"?`<p class="coach" style="margin-top:12px">좋아요. 쉬고 와서 이 화면에서 ‘괜찮아요’를 누르면 이어서 해요.</p>`:""}</div></section>`;
+  const mot=MOT[S.q.mot];
+  return`<section class="sheet"><div class="shead"><h2>01 <em>동기 탐색</em> 끝</h2><button type="button" class="btn s" data-act="qi" data-v="0">답 바꾸기</button></div>
+  <table class="tbl"><tr><th>질문</th><th>나의 답</th><th>이렇게 쓰여요</th></tr>
+  ${QS.map(q=>{const v=S.q[q.k],o=q.o.find(x=>x[0]===v);return`<tr><td>${q.t}</td><td>${o?esc(o[1]):"<span class=note>건너뜀</span>"}${q.k==="blk"&&v==="und"&&S.q.und?` · ${esc(UND.find(u=>u[0]===S.q.und)[1])}`:""}</td><td>${{mot:"목표의 이유와 응원 방식",blk:"도움 영역의 순서",conf:"도움과 시작 분량",pref:"행동 카드의 순서와 기록 방법"}[q.k]}</td></tr>`}).join("")}</table>
+  ${mot?`<div class="coach" style="margin-top:14px"><b>코치의 한마디</b> “${mot[0]}” <br><span class="note" style="color:inherit">${mot[1]}</span></div>`:""}
+  <div class="btns"><button type="button" class="btn o" data-act="step" data-v="2">다음: 목표 정하기</button></div></section>`}
+ const q=QS[S.qi],txt=q[B()],cur=S.q[q.k];
+ const list=q.o.filter((o,i)=>U.more||i<3||o[0]===cur),showMore=!U.more&&q.o.length>3;
+ return`<section class="sheet"><div class="shead"><h2>01 <em>동기 탐색</em></h2><span class="note">${BAND[B()]} · <button type="button" class="btn s" data-act="band" data-v="">학년 바꾸기</button></span></div>
+ <div class="qbox"><div class="qnum">${q.t} · ${S.qi+1} / 4</div><div class="qtext">${esc(txt)}</div>
+ <div class="opts">${list.map(o=>`<button type="button" data-act="ans" data-v="${o[0]}" aria-pressed="${cur===o[0]}">${esc(o[1])}</button>`).join("")}</div>
+ ${q.k==="blk"&&cur==="und"?`<div class="coach" style="margin-top:12px"><b>한 번 더</b> 말뜻이 어렵니, 다음 단계가 어렵니?<div class="chips" style="margin-top:8px">${UND.map(u=>`<button type="button" class="chip" data-act="und" data-v="${u[0]}" aria-pressed="${S.q.und===u[0]}">${u[1]}</button>`).join("")}</div></div>`:""}
+ <div class="btns">${showMore?`<button type="button" class="btn s" data-act="more">더 보기</button>`:""}
+  <button type="button" class="btn s" data-act="say" data-v="${esc(txt+" "+list.map(o=>o[1]).join(", "))}">읽어 주기</button>
+  ${S.qi>0?`<button type="button" class="btn s" data-act="qi" data-v="${S.qi-1}">이전</button>`:""}
+  <button type="button" class="btn s" data-act="qi" data-v="${S.qi+1}">건너뛰기</button>
+  ${cur?`<button type="button" class="btn o" data-act="qi" data-v="${S.qi+1}">다음</button>`:""}</div></div></section>`}
+
+/* ---------- 02 목표 설정 ---------- */
+function v2(){
+ if(!S.band)return needBand();
+ const G=GOALS[B()],blk=blockAreas(),mot=MOT[S.q.mot];
+ const ranked=G.slice().sort((a,b)=>(blk.some(x=>b.a.slice(0,3).includes(x))?1:0)-(blk.some(x=>a.a.slice(0,3).includes(x))?1:0));
+ const shown=U.goalMore?ranked:ranked.slice(0,3);
+ const go=g(),gobj=goalObj(),V=VAGUE.find(v=>v.n===go.vague);
+ const ph=gobj||{want:"",p:"",min:""};
+ const miss=i=>!go.chk[i]&&(go.chk.some(Boolean))?" warn":"";
+ return`<section class="sheet"><div class="shead"><h2>02 <em>목표 설정</em></h2><span class="note">약 5분 · 지금보다 무엇이 달라지면 좋을까요?</span></div>
+ ${mot?`<div class="coach"><b>코치</b> ${esc(mot[0])}</div>`:""}
+ <p class="lbl">목표 고르기</p><div class="opts">${shown.map(x=>`<button type="button" data-act="goal" data-v="${x.id}" aria-pressed="${go.id===x.id&&!U.custom}"><b>${esc(x.n)}</b><small>${esc(x.want)}</small></button>`).join("")}
+ ${!U.goalMore?`<button type="button" data-act="goalMore"><b>다른 목표 보기</b><small>${G.length-3}개 더</small></button>`:""}
+ <button type="button" data-act="custom" aria-pressed="${U.custom||(!go.id&&!!go.center)}"><b>직접 쓰기</b><small>내 말로 목표를 써요</small></button></div>
+ <p class="lbl">이런 말이 먼저 떠올랐나요?</p><div class="chips">${VAGUE.map(v=>`<button type="button" class="chip dash" data-act="vague" data-v="${esc(v.n)}" aria-pressed="${go.vague===v.n}">${esc(v.n)}</button>`).join("")}</div>
+ ${V?`<div class="coach" style="margin-top:10px"><b>조금 좁혀 볼까요?</b> 어떤 게 가장 가까워요?<div class="chips" style="margin-top:8px">${V.o.map((o,i)=>`<button type="button" class="chip" data-act="vo" data-v="${i}" aria-pressed="${go.vo===String(i)}">${esc(o[0])}</button>`).join("")}</div></div>`:""}
+ ${U.custom?`<div class="coach navy" style="margin-top:12px"><b>직접 쓴 목표</b>는 핵심 영역을 한두 개 골라 주세요.<div class="chips" style="margin-top:8px">${Object.keys(AREA[B()]).map(Number).filter(x=>x<=14||x===21).map(x=>`<button type="button" class="chip" data-act="core" data-v="${x}" aria-pressed="${S.core.includes(x)}">${esc(A(x)[0])}</button>`).join("")}</div></div>`:""}
+ ${go.id||U.custom?`
+ <div class="two">
+  <div><label class="lbl" for="f_want">바라는 모습 · 무엇을 할 수 있게 되면 좋겠어?</label><textarea id="f_want" data-bind="goal.want" placeholder="${esc(ph.want||"예: 과학 시간에 내 말로 대답하고 싶어요")}">${esc(go.want)}</textarea></div>
+  <div><label class="lbl${miss(0)}" for="f_why">이유 · 그게 되면 어떤 점이 좋아?</label><textarea id="f_why" class="${miss(0)}" data-bind="goal.why" placeholder="예: 책이 없어도 친구한테 알려 줄 수 있어요">${esc(go.why)}</textarea></div>
+  <div><label class="lbl" for="f_now">지금 모습 · 지난번에 어디까지 혼자 해 봤어?</label><textarea id="f_now" class="${miss(2)}" data-bind="goal.now" placeholder="예: 책을 보면서 용어 뜻을 읽었어요">${esc(go.now)}</textarea></div>
+  <div><span class="lbl">방법 후보 · 어떤 게 좋아?</span><div class="chips">${METHODS.map(m=>`<button type="button" class="chip" data-act="method" data-v="${m[1]}" aria-pressed="${go.method===m[1]}">${m[1]}</button>`).join("")}</div></div>
+ </div>
+ <span class="lbl">약속 · 언제까지, 몇 번, 무엇을 남겨 볼까?</span>
+ <div class="chips">${["1","2"].map(w=>`<button type="button" class="chip" data-act="weeks" data-v="${w}" aria-pressed="${go.weeks===w}">${w}주 동안</button>`).join("")}
+  ${["1","2","3","매일"].map(t=>`<button type="button" class="chip" data-act="times" data-v="${t}" aria-pressed="${go.times===t}">${t==="매일"?"매일":"주 "+t+"번"}</button>`).join("")}</div>
+ <textarea id="f_what" class="${miss(1)}" data-bind="goal.what" style="margin-top:8px" placeholder="${esc(ph.p||"예: 책을 덮고 개념 하나를 예와 함께 말하기")}">${esc(go.what)}</textarea>
+ <div class="two"><div><label class="lbl" for="f_min">가능성 확인 · 바쁜 날에는 어디까지?</label><input id="f_min" data-bind="goal.min" placeholder="${esc(ph.min||"예: 핵심 낱말만 말하고 표시하기")}" value="${esc(go.min)}"></div>
+ <div><label class="lbl" for="f_center">가운데 칸에 쓸 짧은 이름</label><input id="f_center" data-bind="goal.center" placeholder="${esc(gobj?gobj.c:"예: 과학 개념 설명하기")}" value="${esc(go.center)}"></div></div>
+ <div class="goalcard"><b>가운데 칸</b> ${esc(go.center||"(짧은 이름)")}<br><b>목표 전문</b> <span id="fullgoal">${esc(fullGoal())}</span></div>
+ <p class="lbl">스스로 확인해요</p>
+ ${["내 말로 이유를 설명할 수 있어요","끝났는지 내가 확인할 수 있어요","지난번과 달라진 행동이 있어요"].map((t,i)=>`<label class="chk"><input type="checkbox" data-act="chk" data-v="${i}"${go.chk[i]?" checked":""}> ${t}</label>`).join("")}
+ ${go.chk.some(Boolean)&&!go.chk.every(Boolean)?`<p class="note">체크하지 못한 칸에 맞는 질문을 주황색으로 표시했어요. 그 칸만 다시 써 봐요.</p>`:""}
+ <div class="btns"><button type="button" class="btn o" data-act="toMan"${go.center&&go.what&&(goalObj()||S.core.length)?"":" disabled"}>다음: 만다라트</button>
+ ${!(go.center&&go.what)?`<span class="note">가운데 이름과 약속을 쓰면 넘어가요. 예시 글을 그대로 쓰려면 <button type="button" class="btn s" data-act="fillPh">예시로 채우기</button></span>`:""}</div>`:""}
+ </section>`}
+function fullGoal(){const go=g();const w=go.weeks==="2"?"2주 동안 ":"";const t=go.times==="매일"?"매일":`매주 ${go.times}번`;
+ if(!go.what)return"약속을 쓰면 여기에 목표 전문이 보여요.";return`${w}${/이번 주|매주|매일|오늘/.test(go.what)?"":t+", "}${go.what}.${go.min?` 바쁜 날에는 ${go.min}.`:""}`}
+
+/* ---------- 03 만다라트 ---------- */
+function v3(){
+ if(!S.band)return needBand();if(!g().center)return needGoal();
+ if(!S.areas||S.areas.length!==8)setAreas();
+ const ar=S.areas,go=g(),t=tried(),cap=pickCap(),z=U.zoom;
+ const reason=whyOrder();
+ return`<section class="sheet"><div class="shead"><h2>03 <em>만다라트</em></h2>
+  <div class="prog" aria-label="이번 주 약속 ${S.stars.length}개"><i><u style="width:${Math.min(100,S.stars.length/starCap()*100)}%"></u></i>이번 주 약속 ★ ${S.stars.length}개</div></div>
+ <div class="coach"><b>어떤 방법이 내 목표를 도와줄까요?</b> 가운데 여덟 칸은 추천 영역이에요. ${B()==="low"?"먼저 2개":"먼저 3개"} 영역을 골라 행동을 넣어 봐요. 한 가지만 해도 다음으로 갈 수 있어요.<br><span class="note" style="color:inherit">${esc(reason)}</span></div>
+ <div class="m3">${[0,1,2,3,4,5,6,7,8].map(c=>{if(c===4)return`<button type="button" class="tile ctr" data-act="full">${esc(go.center)}<small>눌러서 목표 전문</small></button>`;
+  const id=ar[POS.indexOf(c)],n=acts(id).filter(Boolean).length,st=S.stars.filter(s=>s.a===id).length;
+  return`<button type="button" class="tile area${z===id?" on":""}" data-act="zoom" data-v="${id}">${esc(nm(id))}<small>${n?`행동 ${n}개`:"눌러서 고르기"}</small>${st?`<span class="bdg">★${st}</span>`:t.includes(id)?`<span class="bdg">✓</span>`:""}</button>`}).join("")}</div>
+ ${U.full?`<div class="goalcard"><b>목표 전문</b> ${esc(fullGoal())}</div>`:""}
+ <p class="note" style="text-align:center">먼저 해 볼 영역 ${t.length} / ${cap}${t.length>cap?" · 처음에는 조금만 골라도 충분해요":""}</p>
+ ${z?zoomView(z):""}
+ <div class="btns"><button type="button" class="btn s" data-act="showAll">${U.showAll?"전체 만다라트 닫기":"전체 만다라트 보기"}</button>
+  <button type="button" class="btn s" data-act="swapOpen">다른 방법 보기</button>
+  <button type="button" class="btn s" data-act="print">인쇄</button>
+  <button type="button" class="btn o" data-act="step" data-v="4"${S.stars.length?"":" disabled"}>다음: 주간 계획</button>
+  ${S.stars.length?"":`<span class="note">행동을 넣고 ★을 붙이면 이번 주 약속이 돼요.</span>`}</div>
+ ${U.swap?swapView():""}
+ ${U.showAll?`<div style="margin-top:16px">${m9(ar,go.center,id=>acts(id),(id,t)=>isStar(id,t))}</div>`:""}
+ </section>`}
+function whyOrder(){const go=goalObj(),b=blockAreas(),parts=[];
+ if(go)parts.push(`‘${go.n}’ 목표의 ${A(go.a[0])[0]} 영역을 맨 앞에 두었어요.`);else if(S.core.length)parts.push(`내가 고른 ${S.core.map(x=>A(x)[0]).join("·")} 영역을 맨 앞에 두었어요.`);
+ if(b.length){const blk=S.q.blk==="und"?"이해가 어렵다":({start:"무엇부터 할지 모르겠다",focus:"집중이 끊긴다",mem:"기억이 안 난다",worry:"틀릴까 봐 걱정된다",tired:"피곤하고 할 일이 많다"}[S.q.blk]);
+  parts.push(`‘${blk}’는 답으로 ${b.map(x=>A(x)[0]).join("·")} 영역을 그 뒤에 놓았어요. “${BLK[S.q.blk][1]}”`)}
+ return parts.join(" ")}
+function zoomView(id){
+ const L=acts(id),ord=orderedActs(id).filter(t=>!L.includes(t)),list=U.more?ord:ord.slice(0,3),sel=U.cell;
+ return`<div class="zoom"><div>
+  <label class="lbl" for="f_area">영역 이름 (고치면 바깥 칸 제목도 바뀌어요)</label><input id="f_area" data-bind="names.${id}" value="${esc(nm(id))}">
+  <p class="note">${esc(A(id)[1])}</p>
+  <div class="m3 sm">${[0,1,2,3,4,5,6,7,8].map(c=>{if(c===4)return`<div class="tile area">${esc(nm(id))}</div>`;const j=POS.indexOf(c),v=L[j];
+   return`<button type="button" class="tile${v?(isStar(id,v)?" star":""):" empty"}${sel===j?" sel":""}" data-act="cell" data-v="${j}">${v?(isStar(id,v)?"★ ":"")+esc(v):"빈 칸"}</button>`}).join("")}</div></div>
+ <div>${sel!=null&&L[sel]?`<div class="coach"><b>고른 행동</b> ${esc(L[sel])}<div class="btns" style="margin-top:8px">
+   <button type="button" class="btn ${isStar(id,L[sel])?"":"o"}" data-act="star" data-v="${sel}">${isStar(id,L[sel])?"★ 약속 빼기":"★ 이번 주 약속으로"}</button>
+   <button type="button" class="btn" data-act="rm" data-v="${sel}">칸에서 빼기</button></div>
+   <p class="note">처음에는 ${B()==="low"?"저학년은 1개":"고학년은 1~2개"}가 좋아요.${S.stars.length>starCap()?" 지금은 조금 많아요.":""}</p></div>`:""}
+  <p class="lbl">${U.more?"이 영역의 행동 8개":"먼저 볼 행동 3개"}</p>
+  <div class="chips">${list.map(t=>`<button type="button" class="chip dash" data-act="put" data-v="${esc(t)}">${esc(t)}</button>`).join("")||`<span class="note">모두 넣었어요.</span>`}</div>
+  <div class="btns">${ord.length>3?`<button type="button" class="btn s" data-act="more">${U.more?"3개만 보기":"8개 모두 보기"}</button>`:""}
+   ${U.undo.length?`<button type="button" class="btn s" data-act="undo">되돌리기</button>`:""}</div>
+  <label class="lbl" for="f_own">마음에 드는 게 없으면 직접 쓰기</label>
+  <div style="display:flex;gap:6px"><input id="f_own" placeholder="‘~하기’로 끝나게 써요"><button type="button" class="btn n" data-act="own">넣기</button></div>
+  ${U.msg?`<p class="note">${esc(U.msg)}</p>`:""}</div></div>`}
+function swapView(){
+ const list=otherAreas(),from=U.zoom;
+ return`<div class="dlg" style="display:block"><b>다른 방법 보기</b> ${from?`‘${esc(nm(from))}’ 칸을 바꿀 영역을 골라요.`:"먼저 위에서 바꿀 영역 칸을 눌러요."}
+  <div class="chips" style="margin-top:8px">${list.map(x=>`<button type="button" class="chip${x===21?" dash":""}" data-act="swapTo" data-v="${x}"${from?"":" disabled"}>${esc(A(x)[0])}${x===21?" (선택)":""}</button>`).join("")}</div>
+  ${U.swapTo&&from?`<div class="dlg">‘${esc(nm(from))}’에 넣은 행동 ${acts(from).filter(Boolean).length}개는 어떻게 할까요?
+   <button type="button" class="btn o" data-act="swapDo" data-v="keep">보관하고 바꾸기</button><button type="button" class="btn" data-act="swapDo" data-v="drop">지우고 바꾸기</button><button type="button" class="btn" data-act="swapOpen">취소</button></div>`:""}
+  <p class="note">보관한 행동은 그 영역을 다시 고르면 돌아와요.</p></div>`}
+function m9(ar,center,getActs,starF){
+ return`<div class="m9">${[0,1,2,3,4,5,6,7,8].map(b=>{
+  if(b===4)return`<div class="b9 c">${[0,1,2,3,4,5,6,7,8].map(c=>c===4?`<div class="c9 g">${esc(center)}</div>`:`<div class="c9 a">${esc(nm2(ar[POS.indexOf(c)]))}</div>`).join("")}</div>`;
+  const id=ar[POS.indexOf(b)],L=getActs(id)||[];
+  return`<div class="b9">${[0,1,2,3,4,5,6,7,8].map(c=>{if(c===4)return`<div class="c9 a">${esc(nm2(id))}</div>`;const v=L[POS.indexOf(c)]||"";const st=v&&(v.startsWith("★")||starF(id,v));
+   return`<div class="c9${st?" s":""}">${st&&!v.startsWith("★")?"★ ":""}${esc(v)}</div>`}).join("")}</div>`}).join("")}</div>`}
+let EXB=null;const nm2=id=>EXB?AREA[EXB][id][0]:nm(id);
+
+/* ---------- 04 주간 계획 ---------- */
+function v4(){
+ if(!S.stars.length)return`<section class="sheet"><h2>04 <em>주간 계획</em></h2><p>만다라트에서 행동에 ★을 붙이면 여기로 와요.</p><div class="btns"><button type="button" class="btn o" data-act="step" data-v="3">만다라트로 가기</button></div></section>`;
+ const P=S.plan,mode=MODE[S.q.conf]||"혼자 먼저";
+ return`<section class="sheet"><div class="shead"><h2>04 <em>주간 계획</em></h2><span class="note">약 4분 · 바쁜 날을 빼면 언제 할 수 있나요?</span></div>
+ <p class="lbl">1. 시간 확보 · 학원, 운동, 약속, 쉬는 날을 먼저 표시해요 (누를 때마다 바뀌어요)</p>
+ <div class="days">${DOW.map((d,i)=>`<button type="button" class="day ${P.days[i]}" data-act="dayState" data-v="${i}"><b>${d}</b>${DSTATE[P.days[i]]}</button>`).join("")}</div>
+ <p class="note">남는 날 ${P.days.filter(x=>!x).length}일 · 바쁜 날 ${P.days.filter(x=>x==="busy").length}일 · 쉬는 날 ${P.days.filter(x=>x==="rest").length}일</p>
+ <p class="lbl">2~3. 약속 선택과 분량 조정 · ★ 붙인 행동만 가져왔어요</p>
+ ${S.stars.map((s,k)=>{const key=skey(s),it=P.items[key]||(P.items[key]={d:[],cue:"",place:"",amt:"",min:g().min||"",mode});
+  const clash=it.d.filter(i=>P.days[i]);
+  return`<div class="item"><h3>★ ${esc(s.t)}</h3><p class="note">${esc(nm(s.a))}</p>
+  <span class="lbl">요일</span><div class="days">${DOW.map((d,i)=>`<button type="button" class="day ${P.days[i]}" data-act="pday" data-k="${k}" data-v="${i}" aria-pressed="${it.d.includes(i)}"><b>${d}</b>${P.days[i]?DSTATE[P.days[i]]:""}</button>`).join("")}</div>
+  ${clash.length?`<p class="note" style="color:var(--orgd)">${clash.map(i=>DOW[i]).join("·")}요일은 ${clash.some(i=>P.days[i]==="rest")?"쉬는 날":"바쁜 날"}이에요. 다른 날로 옮길까요?</p>`:""}
+  <div class="two"><div><span class="lbl">시작 신호</span><div class="chips">${CUES.map(c=>`<button type="button" class="chip" data-act="cue" data-k="${k}" data-v="${c}" aria-pressed="${it.cue===c}">${c}</button>`).join("")}</div>
+   <input data-bind="plan.items.${key}.cue" data-key="${esc(key)}" placeholder="직접 쓰기" value="${CUES.includes(it.cue)?"":esc(it.cue)}" style="margin-top:6px"></div>
+  <div><span class="lbl">장소</span><div class="chips">${PLACES.map(c=>`<button type="button" class="chip" data-act="place" data-k="${k}" data-v="${c}" aria-pressed="${it.place===c}">${c}</button>`).join("")}</div>
+   <input data-key="${esc(key)}" data-f="place" placeholder="직접 쓰기" value="${PLACES.includes(it.place)?"":esc(it.place)}" style="margin-top:6px"></div>
+  <div><label class="lbl">분량·교재 범위 (선택)</label><input data-key="${esc(key)}" data-f="amt" placeholder="예: 한 문제, 2쪽, 강의 3번" value="${esc(it.amt)}"></div>
+  <div><label class="lbl">최소 행동 · 힘든 날은</label><input data-key="${esc(key)}" data-f="min" placeholder="예: 핵심 낱말만 말하기" value="${esc(it.min)}"></div></div>
+  <span class="lbl">시작 방법</span><div class="chips">${Object.keys(MODEDESC).map(m=>`<button type="button" class="chip" data-act="mode" data-k="${k}" data-v="${m}" aria-pressed="${it.mode===m}">${m}</button>`).join("")}</div>
+  <p class="note">${MODEDESC[it.mode]||""}</p>
+  ${it.d.length>1?`<button type="button" class="btn s" data-act="less" data-k="${k}">부담스러워요 · 한 번 줄이기</button>`:""}</div>`}).join("")}
+ <div class="promise" id="promise">${promiseText()}</div>
+ <div class="btns"><button type="button" class="btn s" data-act="say" data-v="${esc(promiseText().replace(/<[^>]+>/g,""))}">읽어 주기</button><button type="button" class="btn s" data-act="print">인쇄</button>
+ <button type="button" class="btn o" data-act="step" data-v="5">다음: 돌아보기</button></div>
+ <p class="note">수업이 끝날 때 “언제, 무엇을, 얼마나”를 내 말로 말할 수 있으면 성공이에요.</p></section>`}
+function promiseText(){
+ const P=S.plan,lines=S.stars.map(s=>{const it=P.items[skey(s)];if(!it||!it.d.length)return null;
+  const days=it.d.slice().sort().map(i=>DOW[i]+"요일").join("과 ");
+  return`${days}에${it.cue?" "+it.cue:""}${it.place?" "+it.place+"에서":""} <b>${esc(s.t)}</b>${it.amt?" ("+esc(it.amt)+")":""} 할래요.${it.min?` 힘든 날은 ${esc(it.min)}.`:""}`}).filter(Boolean);
+ if(!lines.length)return"요일을 고르면 나의 약속 문장이 여기에 생겨요.";
+ const go=g(),now=go.now?`나는 ${esc(go.now.replace(/[.。]$/,""))}. `:"";
+ return`<b>나의 약속</b><br>${now}${now?"그래서 ":""}${lines.join(" 그리고 ")}`}
+
+/* ---------- 05 돌아보기 ---------- */
+const LG=[["done","해 봄","d"],["small","작게 해 봄","m"],["rest","쉬었음","r"]];
+function v5(){
+ const P=S.plan,W=S.weeks[S.wk]||S.weeks[0],slots=[];
+ S.stars.forEach(s=>{const it=P.items[skey(s)];if(it)it.d.slice().sort().forEach(i=>slots.push([s,i]))});
+ if(!slots.length)return`<section class="sheet"><h2>05 <em>돌아보기</em></h2><p>주간 계획에서 요일을 고르면 여기서 기록해요.</p><div class="btns"><button type="button" class="btn o" data-act="step" data-v="4">주간 계획으로 가기</button></div></section>`;
+ const cnt={done:0,small:0,rest:0,none:0};slots.forEach(([s,i])=>{const v=W.log[skey(s)+"#"+i];cnt[v||"none"]++});
+ const prev=S.wk>0?S.weeks[S.wk-1]:null,pc=prev?slots.reduce((a,[s,i])=>a+(prev.log[skey(s)+"#"+i]==="done"?1:0),0):null;
+ const sug=suggest(cnt,slots.length,W.self);
+ return`<section class="sheet"><div class="shead"><h2>05 <em>돌아보기</em></h2>
+  <div class="chips">${S.weeks.map((w,i)=>`<button type="button" class="chip" data-act="wk" data-v="${i}" aria-pressed="${S.wk===i}">${i+1}주 차</button>`).join("")}</div></div>
+ <div class="coach"><b>뭐가 도움이 됐고 무엇을 바꿀까요?</b> 한 칸씩 골라요. 비워 둔 칸은 ‘미기록’이에요. 밀린 분량은 다음 주에 더하지 않아요.</div>
+ ${S.plan.days.map((x,i)=>x==="rest"?DOW[i]:null).filter(Boolean).length?`<p class="note">쉬는 날: ${S.plan.days.map((x,i)=>x==="rest"?DOW[i]:null).filter(Boolean).join("·")}요일 (기록하지 않아도 돼요)</p>`:""}
+ ${slots.map(([s,i])=>{const k=skey(s)+"#"+i,v=W.log[k]||"";return`<div class="logrow"><div><b>${DOW[i]}</b> · ${esc(s.t)}</div><div class="lg">${LG.map(l=>`<button type="button" class="${l[2]}" data-act="log" data-k="${esc(k)}" data-v="${l[0]}" aria-pressed="${v===l[0]}">${l[1]}</button>`).join("")}</div></div>`}).join("")}
+ <div class="sum"><span>해 봄 <b>${cnt.done}</b></span><span>작게 해 봄 <b>${cnt.small}</b></span><span>쉬었음 <b>${cnt.rest}</b></span><span>미기록 <b>${cnt.none}</b></span>${prev&&S.q.mot==="up"?`<span>지난주 해 봄 <b>${pc}</b> → 이번 주 <b>${cnt.done}</b></span>`:""}</div>
+ <span class="lbl">해 보니 어땠어요?</span><div class="chips">${[["easy","쉽게 해냈어요"],["hard","설명이 어려웠어요"],["ok","그냥 그랬어요"]].map(o=>`<button type="button" class="chip" data-act="self" data-v="${o[0]}" aria-pressed="${W.self===o[0]}">${o[1]}</button>`).join("")}</div>
+ ${sug?`<div class="coach" style="margin-top:12px"><b>${esc(sug[0])}</b> ${esc(sug[1])}<div class="chips" style="margin-top:8px">${sug[2].map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div></div>`:""}
+ <div class="two"><div><label class="lbl">도움이 된 방법</label><textarea data-wk="helped" placeholder="예: 금요일로 바꾸니 덜 바빴어요">${esc(W.helped)}</textarea></div>
+ <div><label class="lbl">다음 주에 바꿀 것</label><textarea data-wk="change" placeholder="예: 목요일 약속을 금요일로 옮기기">${esc(W.change)}</textarea></div></div>
+ <div class="btns"><button type="button" class="btn s" data-act="step" data-v="4">요일·분량 고치기</button><button type="button" class="btn n" data-act="nextWk">다음 주 이어 가기</button><button type="button" class="btn s" data-act="step" data-v="2">목표 다시 고르기</button></div>
+ <div class="goalcard"><b>보호자께 전할 문장</b><br><span id="parent">${esc(parentMsg(cnt,W))}</span>
+  <div class="btns"><button type="button" class="btn s" data-act="copy">문장 복사</button></div></div>
+ ${sendView()}
+ <div class="btns"><button type="button" class="btn s" data-act="reset">처음부터 다시 하기</button>${U.reset?`<span class="dlg">쓴 내용이 모두 지워져요. 정말 지울까요? <button type="button" class="btn o" data-act="resetY">지우기</button><button type="button" class="btn" data-act="reset">취소</button></span>`:""}</div>
+ </section>`}
+function suggest(c,n,self){
+ if(self==="easy")return["쉽게 해냈다고 했네요.","그대로 할까, 조금 더 넓혀 볼까?",["유지","한 항목만 늘리기"]];
+ if(self==="hard")return["해 봤는데 설명이 어려웠군요.","말뜻과 순서 중 어디에서 막혔어?",["어휘 찾기","그림으로 정리하기"]];
+ if(c.none>=Math.max(2,n/2))return["빈칸이 많아요.","기록을 잊었어, 해 볼 시간이 없었어?",["기록 방식 바꾸기","시간 옮기기"]];
+ if(c.small>c.done&&c.small>0)return["작게 해 본 날이 많아요.","분량이 많았어, 방법이 낯설었어?",["작은 행동을 기본으로","같이 한 번 해 보기"]];
+ if(c.done>0)return["잘 해 봤어요.","그대로 할까, 조금 더 넓혀 볼까?",["유지","한 항목만 늘리기"]];
+ return null}
+function parentMsg(c,W){const go=g();
+ if(!c.done&&!c.small)return`아이가 직접 ‘${go.center||"목표"}’ 약속을 세웠습니다. 집에서는 ‘오늘은 어떤 방법이 편했어?’라고 한 번만 물어봐 주세요.`;
+ return`이번 주에 아이가 ‘${go.center||"목표"}’ 약속을 ${c.done}번 해 보고, ${c.small}번은 작게 해 봤습니다.${W.change?` 다음 주에는 ‘${W.change}’로 스스로 고쳐 보기로 했어요.`:""} 집에서는 ‘오늘은 어떤 방법이 편했어?’라고 한 번만 물어봐 주세요.`}
+
+/* ---------- 예시 ---------- */
+function exView(){
+ const E=EXAMPLES[S.ex],go=GOALS[S.ex].find(x=>x.id===E.goal);EXB=S.ex;
+ const html=`<div class="ex">${["low","high"].map(k=>`<button type="button" data-act="ex" data-v="${k}" aria-pressed="${S.ex===k}"><b>${EXAMPLES[k].t.split(" · ")[0]} 예시</b><small>${esc(EXAMPLES[k].t.split(" · ")[1])}</small></button>`).join("")}</div>
+ <section class="sheet"><div class="shead"><h2>${esc(E.t.split(" · ")[0])} <em>${esc(E.t.split(" · ")[1])}</em></h2></div>
+ <p>${esc(E.sub)}</p>
+ <div class="coach"><b>네 가지 답</b> ${E.ans.map(esc).join(" / ")}</div>
+ ${m9(go.a,S.ex==="low"?"묻는 말 찾기":"과학 개념 설명하기",id=>E.open[id]||[],()=>false)}
+ <p class="note" style="text-align:center">가운데 여덟 칸은 추천 영역이에요. 바깥은 일부 후보를 펼친 예시이고, 별표가 학생이 고른 약속이에요.</p>
+ <h3 style="margin:16px 0 8px">추천에서 실천까지</h3>
+ <div class="scroll"><table class="tbl"><tr><th>단계</th><th>학생과 코치의 결정</th></tr>${E.rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")}</table></div>
+ ${E.weeks?`<h3 style="margin:16px 0 8px">같은 목표를 이어 간 2주</h3><div class="scroll"><table class="tbl"><tr><th>기간</th><th>화요일</th><th>목요일</th><th>주말에 고친 점</th></tr>${E.weeks.map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</table></div>
+ <div class="coach navy" style="margin-top:12px"><b>코치 대화</b> “네 번 중 세 번은 예를 들어 설명했고 한 번은 낱말을 떠올렸네. 금요일로 바꿔 보니 뭐가 편해졌어? 다음에는 같은 방법을 쓸까, 사회에도 한 번 써 볼까?”</div>`:""}
+ <div class="btns"><button type="button" class="btn o" data-act="tryEx" data-v="${S.ex}">나도 ${BAND[S.ex]}으로 시작하기</button></div></section>`;
+ EXB=null;return html}
+const needBand=()=>`<section class="sheet"><p>먼저 01 동기 탐색에서 학년을 골라요.</p><div class="btns"><button type="button" class="btn o" data-act="step" data-v="1">01로 가기</button></div></section>`;
+const needGoal=()=>`<section class="sheet"><p>먼저 02 목표 설정에서 목표와 가운데 이름을 정해요.</p><div class="btns"><button type="button" class="btn o" data-act="step" data-v="2">02로 가기</button></div></section>`;
+</script>
+<script>
+"use strict";
+/* ===================== 선생님께 보내기 (선택) ===================== */
 const DEFAULT_API="https://script.google.com/macros/s/AKfycbxxpoKSw_I-cil9npd5ItTvyW2GxrzN8OkgXFs7pku7CDwLjloNlJVxA5rdoiDNxmAW/exec";
 const SERVER_URL=(new URLSearchParams(location.search).get("api"))||DEFAULT_API;
-const DEV_KEY="kidMandalartId";
+let sendSt="";
 const devId=()=>{let v="";try{v=localStorage.getItem(DEV_KEY)||""}catch(e){}if(!v){v="m"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);try{localStorage.setItem(DEV_KEY,v)}catch(e){}}return v};
-let sentAt=null,sendTimer=null,dirty=false;
-const sendMsg=()=>!S.me.info.name?"학년·반·이름을 쓰면 쓴 내용이 선생님께 저절로 보내져요.":sentAt?`${sentAt.getHours()}:${String(sentAt.getMinutes()).padStart(2,"0")}에 선생님께 보냈어요.${dirty?" 고친 내용은 곧 다시 보내요.":""}`:"쓴 내용이 선생님께 저절로 보내져요.";
-const payload=()=>{const m=S.me.man,i=S.me.info;
- return{id:devId(),grade:i.grade,cls:i.cls,name:i.name,tpl:i.tpl,main:m.main,filled:filled(m),
-  subs:POS.map(b=>m.subs[b]),acts:POS.map(b=>POS.map(c=>m.act[b][c]).filter(Boolean).join(" / ")),
-  ch:S.me.ch.t.map((t,k)=>({t,stars:S.me.ch.st[k].filter(Boolean).length})),man:m,chFull:S.me.ch,at:new Date().toString()}};
-function sendNow(){
- clearTimeout(sendTimer);sendTimer=null;
- if(!SERVER_URL||!S.me.info.name)return;
- try{fetch(SERVER_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload())}).then(()=>{sentAt=new Date();dirty=false;const el=document.getElementById("sendSt");if(el)el.textContent=sendMsg()}).catch(()=>{const el=document.getElementById("sendSt");if(el)el.textContent="보내지 못했어요. 인터넷 연결을 확인하고 ‘선생님께 보내기’를 눌러 주세요."})}catch(e){}
-}
-const queueSend=()=>{if(!SERVER_URL||!S.me.info.name)return;dirty=true;clearTimeout(sendTimer);sendTimer=setTimeout(sendNow,4000)};
-addEventListener("pagehide",()=>{if(dirty)sendNow()});
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&dirty)sendNow()});
+function sendView(){return`<div class="item noprint"><h3>선생님께 보내기 <small class="note">(선택)</small></h3>
+ <p class="note">실명은 쓰지 않아도 돼요. 별명만 써도 선생님이 알아볼 수 있어요.</p>
+ <div class="two"><div><label class="lbl">별명</label><input data-bind="who.nick" value="${esc(S.who.nick)}" placeholder="예: 하늘"></div>
+ <div style="display:flex;gap:8px"><div><label class="lbl">학년</label><input data-bind="who.grade" value="${esc(S.who.grade)}" placeholder="예: 5"></div><div><label class="lbl">반</label><input data-bind="who.cls" value="${esc(S.who.cls)}" placeholder="선택"></div></div></div>
+ <div class="btns"><button type="button" class="btn n" data-act="send">보내기</button><span class="note" id="sendSt">${esc(sendSt)}</span></div></div>`}
+function payload(){const ar=S.areas||[],W=S.weeks[S.wk]||S.weeks[0];
+ return{id:devId(),grade:S.who.grade,cls:S.who.cls,name:S.who.nick||"(별명 없음)",tpl:(goalObj()?.n||"직접 쓴 목표")+" · "+BAND[B()],
+  main:g().center+" — "+fullGoal(),filled:ar.reduce((n,id)=>n+acts(id).filter(Boolean).length,0),
+  subs:ar.map(nm),acts:ar.map(id=>acts(id).filter(Boolean).map(t=>(isStar(id,t)?"★":"")+t).join(" / ")),
+  ch:S.stars.slice(0,3).map(s=>{const it=S.plan.items[skey(s)]||{d:[]};return{t:s.t+" ("+it.d.map(i=>DOW[i]).join("")+")",stars:Object.entries(W.log).filter(([k,v])=>k.startsWith(skey(s)+"#")&&v==="done").length}}),
+  coach:{q:S.q,goal:S.goal,plan:S.plan,weeks:S.weeks},at:new Date().toString()}}
+function send(){if(!SERVER_URL)return;sendSt="보내는 중…";$("sendSt").textContent=sendSt;
+ fetch(SERVER_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload())})
+ .then(()=>{const d=new Date();sendSt=`${d.getHours()}:${String(d.getMinutes()).padStart(2,"0")}에 보냈어요. 고친 뒤 다시 누르면 새 내용으로 바뀌어요.`;$("sendSt").textContent=sendSt})
+ .catch(()=>{sendSt="보내지 못했어요. 인터넷 연결을 확인해 주세요.";$("sendSt").textContent=sendSt})}
 
-/* ---------- 상태 ---------- */
-const KEY="kidMandalart1";
-const blank=()=>({info:{name:"",grade:"",cls:"",tpl:""},man:{main:"",subs:Array(9).fill(""),act:Array.from({length:9},()=>Array(9).fill(""))},ch:{t:["","",""],st:Array.from({length:3},()=>Array(7).fill(0))}});
-const merge=(b,s)=>{if(s&&typeof s==="object"&&!Array.isArray(s)&&b&&typeof b==="object"&&!Array.isArray(b)){for(const k in s)b[k]=k in b?merge(b[k],s[k]):s[k];return b}return s===undefined?b:s};
-let S={mode:"ex",who:"haneul",ui:{blk:4,cell:null,cat:0,reset:null,tpl:null,mid:""},me:blank()};
-const ed=()=>S.mode==="me";
-const D=()=>ed()?S.me:EX[S.who];
-const PH=()=>EX[S.who];
-const get=(o,p)=>p.split(".").reduce((a,k)=>a?.[k],o);
-const set=(o,p,v)=>{const ks=p.split(".");let a=o;for(let i=0;i<ks.length-1;i++)a=a[ks[i]];a[ks.at(-1)]=v};
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({me:S.me,mode:S.mode,who:S.who}))}catch(e){}if(ed())queueSend()};
-const snap=()=>window.claude?.hot?.snapshot?.(()=>({me:S.me,mode:S.mode,who:S.who,ui:S.ui}));
+/* ===================== 입력 ===================== */
+function setPath(p,v){const k=p.split(".");let o=S;for(let i=0;i<k.length-1;i++){if(o[k[i]]==null)o[k[i]]={};o=o[k[i]]}o[k[k.length-1]]=v}
+document.addEventListener("input",e=>{const el=e.target;
+ if(el.dataset.bind&&!el.dataset.key){const p=el.dataset.bind;
+  if(p.startsWith("names.")){const id=+p.split(".")[1];const v=el.value.trim();if(v&&v!==A(id)[0])S.names[id]=v;else delete S.names[id]}
+  else setPath(p,el.value);
+  if(p.startsWith("goal.")){const f=$("fullgoal");if(f)f.textContent=fullGoal();const gc=document.querySelector(".goalcard");if(gc&&p==="goal.center")gc.firstElementChild.nextSibling.textContent=" "+(g().center||"(짧은 이름)");
+   const nb=document.querySelector('[data-act="toMan"]');if(nb)nb.disabled=!(g().center&&g().what&&(goalObj()||S.core.length))}
+  save();return}
+ if(el.dataset.key){const it=S.plan.items[el.dataset.key];if(!it)return;const f=el.dataset.f||"cue";it[f]=el.value;const pr=$("promise");if(pr)pr.innerHTML=promiseText();save();return}
+ if(el.dataset.wk){(S.weeks[S.wk]||S.weeks[0])[el.dataset.wk]=el.value;const p=$("parent");if(p){const W=S.weeks[S.wk];p.textContent=parentMsg(countW(W),W)}save()}});
+function countW(W){const c={done:0,small:0,rest:0,none:0};S.stars.forEach(s=>{const it=S.plan.items[skey(s)];if(it)it.d.forEach(i=>{c[W.log[skey(s)+"#"+i]||"none"]++})});return c}
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="f_own"){e.preventDefault();document.querySelector('[data-act="own"]').click()}});
 
-const mText=(m,b,c)=>b===4&&c===4?m.main:b===4?m.subs[c]:c===4?m.subs[b]:m.act[b][c];
-const mPath=(b,c)=>b===4&&c===4?"man.main":b===4?`man.subs.${c}`:c===4?`man.subs.${b}`:`man.act.${b}.${c}`;
-const locked=(b,c)=>b!==4&&c===4;
-const editable=(m,b,c)=>b===4?true:(c!==4&&!!m.subs[b]);
-const order=b=>b===4?[4,...POS]:POS;
-const firstCell=(m,b)=>{const o=order(b).filter(c=>editable(m,b,c));return o.find(c=>!mText(m,b,c))??o[0]??null};
-const nextCell=(m,b,c,emptyOnly)=>{const o=order(b).filter(x=>editable(m,b,x));if(!o.length)return null;const i=o.indexOf(c);for(let k=1;k<=o.length;k++){const x=o[(i+k)%o.length];if(!emptyOnly||!mText(m,b,x))return x}return emptyOnly?c:o[0]};
-const filled=m=>{let n=m.main?1:0;POS.forEach(b=>{if(m.subs[b])n++;POS.forEach(c=>{if(m.act[b][c])n++})});return n};
-
-function vMan(){
- const m=D().man,pm=PH().man,sel=S.ui.blk,n=filled(m);
- const blocks=Array.from({length:9},(_,b)=>`<button type="button" class="mblk" data-act="blk" data-v="${b}" aria-pressed="${b===sel}" aria-label="${b===4?"가운데 블록":"블록: "+esc(m.subs[b]||"빈 칸")}">${Array.from({length:9},(_,c)=>`<span class="mc${b===4&&c===4?" m":(b===4||c===4)?" s":""}">${esc(mText(m,b,c))}</span>`).join("")}</button>`).join("");
-const cell=c=>{const b=sel,isM=b===4&&c===4,isS=b===4||c===4,lk=!editable(m,b,c),v=mText(m,b,c),ph=mText(pm,b,c).replace(/\n/g," ");
-  const cls=`mcell${isM?" m":isS?" s":""}${ed()&&S.ui.cell===c?" tgt":""}`;
-  const inner=v?esc(v):`<span class="ph">${esc(ed()?(lk&&c===4&&b!==4?"":lk?"가운데에서 먼저":ph):"")}</span>`;
-  return ed()?`<button type="button" class="${cls}" data-act="cell" data-v="${c}" aria-pressed="${S.ui.cell===c}" aria-label="${isM?"내 꿈 칸":isS?"도와줄 것 칸":"작은 행동 칸"}"${lk?" disabled":""}>${inner}</button>`:`<div class="${cls}">${inner}</div>`};
- const center=sel===4;
- const lbl=center?"가운데 블록 · 내 꿈과 도와줄 8가지":`“${esc((m.subs[sel]||"…").replace(/\n/g," "))}”을 위한 작은 행동 8가지`;
- let ideas="";
- if(ed()){
-  const c=S.ui.cell,blocked=!center&&!m.subs[sel];
-  if(blocked)ideas=`<div class="picker"><h3>아이디어 카드</h3><p>이 블록은 가운데 블록에서 ‘도와줄 것’을 먼저 써야 채울 수 있어요.</p></div>`;
-  else if(c==null)ideas=`<div class="picker"><h3>아이디어 카드</h3><p>위에서 채우고 싶은 칸을 눌러요.</p></div>`;
-  else{
-   const isM=center&&c===4,kind=isM?"내 꿈":center?"도와줄 것":"작은 행동",cur=mText(m,sel,c);
-   const used=new Set(center?[m.main,...m.subs]:m.act[sel]);
-   const list=isM?MAINIDEAS:center?SUBIDEAS:IDEAS[S.ui.cat][1];
-   const path=mPath(sel,c);
-   ideas=`<div class="picker"><h3>고른 칸 · <em>${kind}</em></h3>
-   <p>${isM?"이루고 싶은 꿈을 하나 골라요.":center?"꿈을 도와줄 과목이나 습관을 골라요.":"‘~하기’로 끝나는, 바로 할 수 있는 행동을 골라요."} 고르면 다음 빈 칸으로 넘어가요.</p>
-   ${center?"":`<div class="cats" role="group" aria-label="예시 종류">${IDEAS.map(([k],i)=>`<button type="button" data-act="cat" data-v="${i}" aria-pressed="${S.ui.cat===i}">${k}</button>`).join("")}</div>`}
-   <div class="chips">${list.map(x=>`<button type="button" data-act="chip" data-v="${esc(x)}" class="${used.has(x)?"used":""}"${cur===x?' aria-pressed="true"':""}>${esc(x)}</button>`).join("")}</div>
-   <label class="own"><span class="lbl">마음에 드는 게 없으면 직접 쓰기</span><input id="pick-in" data-k="${path}" value="${esc(cur)}" placeholder="여기에 내 말로 써요" autocomplete="off" enterkeyhint="next"></label>
-   <div class="tools" style="margin-top:8px"><button type="button" class="btn o" data-act="next">다음 칸</button><button type="button" class="btn" data-act="clr"${cur?"":" disabled"}>이 칸 비우기</button></div>
-   </div>`;
-  }
- }
- return`<div class="sheet"><div class="shead"><h2>${ed()?(S.me.info.name?esc(S.me.info.name)+"의":"나의"):esc(EX[S.who].name)+"의"} <em>만다라트</em>${ed()?"":` <span class="badge">${esc(EX[S.who].type)}</span>`}</h2><div class="meter" aria-label="채운 칸 ${n}개 / 73개"><i><u style="width:${Math.round(n/73*100)}%"></u></i><b>${n}</b>/ 73칸</div></div>
- <div class="mgrid">${blocks}</div>
- <p class="mnote">블록을 누르면 아래에서 크게 ${ed()?"쓸":"볼"} 수 있어요.${ed()?" 가운데 블록에 쓴 ‘도와줄 것’은 바깥 블록 가운데로 저절로 옮겨져요.":""}</p>
- <div class="mlbl">${lbl}</div>
- <div class="medit">${Array.from({length:9},(_,c)=>cell(c)).join("")}</div>
- ${ed()&&!center?`<p class="mnote"><button type="button" class="btn" data-act="blk" data-v="4">가운데 블록으로 돌아가기</button></p>`:""}
- ${ideas}
- ${ed()?`<p class="note" style="text-align:center">처음부터 다 채우지 않아도 돼요. 가운데 블록과 바깥 블록 2개만 채워도 충분해요.</p>`:""}
- ${resetBar("man")}</div>`;
-}
-
-function vCh(){
- const ch=D().ch,pc=PH().ch;
- const tot=ch.st.flat().filter(Boolean).length;
- const best=ch.st.map(r=>r.filter(Boolean).length);
- return`<div class="sheet"><div class="shead"><h2>이번 주 <em>도전 3가지</em></h2><span class="note" style="margin:0">만다라트 바깥 칸에서 3개만 골라 와요</span></div>
- <div class="ch">${ch.t.map((t,i)=>`<div class="chr"><div class="t"><b>${i+1}</b><input id="ch-${i}" data-k="ch.t.${i}" value="${esc(t)}" placeholder="${esc(ed()?pc.t[i]:"")}"${ed()?"":" readonly"} autocomplete="off" aria-label="도전 ${i+1}"></div>
-  <div class="days">${DOW.map((d,j)=>`<button type="button" class="day${ch.st[i][j]?" on":""}" data-act="stamp" data-v="${i}.${j}" aria-pressed="${!!ch.st[i][j]}" aria-label="도전 ${i+1} ${d}요일"${ed()?"":" tabindex=\"-1\""}>${d}${STAR}</button>`).join("")}</div></div>`).join("")}</div>
- <div class="chsum"><div><b>${tot}</b>이번 주 별 도장</div><div><b>${Math.max(...best)}</b>가장 많이 한 도전</div><div style="flex:1 1 240px;align-self:center">${ed()?"한 날에 요일을 눌러 별 도장을 찍어요. 다시 누르면 지워져요.":"별이 비는 날은 실패가 아니에요. 다음 주 계획을 고칠 힌트예요."}</div></div>
- ${resetBar("ch")}</div>`;
-}
-
-function applyTpl(k){const t=TPL.find(x=>x[0]===k);if(!t)return;S.me.info.tpl=t[0]==="none"?"빈 칸":t[1];const m=S.me.man;m.subs=Array(9).fill("");m.act=Array.from({length:9},()=>Array(9).fill(""));t[2].forEach((x,i)=>m.subs[POS[i]]=x);S.ui.blk=4;S.ui.cell=4}
-function vPrac(){
- const i=S.me.info,pend=S.ui.tpl&&TPL.find(x=>x[0]===S.ui.tpl);
- return`<div class="sheet prac"><div class="shead"><h2>학생 <em>실습 칸</em></h2><span class="note" style="margin:0">이름을 쓰고, 만다라트 틀을 골라 시작해요</span></div>
- <div class="pinfo"><label><span class="lbl">학년</span><input id="pi-grade" data-k="info.grade" value="${esc(i.grade)}" placeholder="예: 3" inputmode="numeric" autocomplete="off"></label><label><span class="lbl">반</span><input id="pi-cls" data-k="info.cls" value="${esc(i.cls)}" placeholder="예: 2" inputmode="numeric" autocomplete="off"></label><label><span class="lbl">이름</span><input id="pi-name" data-k="info.name" value="${esc(i.name)}" placeholder="예: 김하늘" autocomplete="off"></label></div>
- <div class="lbl" style="margin-top:14px">틀 고르기 · 둘레 8칸에 과목 이름이 먼저 들어가요</div>
- <div class="tpls">${TPL.map(([k,l,a])=>`<button type="button" data-act="tpl" data-v="${k}"><b>${l}</b><small>${a.length?esc(a.join(" · ")):"8칸을 내가 직접 정해요"}</small></button>`).join("")}</div>
- <p class="note" style="margin:10px 0 0">중학교 준비는 고르고 싶은 사람만 넣는 선택 칸이에요. <button type="button" class="btn" data-act="midsch">+ 중학교 준비 칸 넣기</button>${S.ui.mid?` <b>${esc(S.ui.mid)}</b>`:""}</p>
- <div class="dlg${pend?" on":""}">이미 쓴 만다라트가 있어요. “${pend?esc(pend[1]):""}” 틀로 바꾸면 둘레와 바깥 칸이 지워져요. <button type="button" class="btn o" data-act="tpl" data-v="${pend?pend[0]:""}">바꾸기</button><button type="button" class="btn" data-act="tplN">취소</button></div>
- ${SERVER_URL?`<div class="send"><button type="button" class="btn o" data-act="send">선생님께 보내기</button><span id="sendSt" class="note" style="margin:0">${esc(sendMsg())}</span></div>`:""}
- </div>`;
-}
-const resetBar=k=>ed()?`<div class="tools"><button type="button" class="btn" data-act="reset" data-v="${k}">${k==="man"?"만다라트 모두 지우기":"이번 주 도전 지우기"}</button><span class="note" style="margin:0">자동 저장 중</span></div><div class="dlg${S.ui.reset===k?" on":""}">쓴 내용을 모두 지울까요? <button type="button" class="btn o" data-act="resetY" data-v="${k}">지우기</button><button type="button" class="btn" data-act="resetN">취소</button></div>`:"";
-
-const STEPS=`<ol class="steps">
- <li><b>가운데</b><span><strong>내 꿈 하나</strong>이번 학기·올해 이루고 싶은 것</span></li>
- <li><b>둘레<br>8칸</b><span><strong>도와줄 8가지</strong>과목, 습관, 마음, 몸처럼 꿈을 받쳐 줄 기둥</span></li>
- <li><b>바깥<br>64칸</b><span><strong>작은 행동</strong>“~하기”로 끝나는, 오늘 바로 할 수 있는 일</span></li>
-</ol>`;
-const ADULT=`<div class="sheet"><div class="shead"><h2>어른이 <em>도와줄 때</em></h2><span class="note" style="margin:0">부모님 · 선생님께</span></div>
-<ul class="adult">
- <li><strong>학년에 맞는 틀을 골라요</strong>저학년은 국영수 기초 습관에 집중해요. 고학년은 국영수사과 중심(EBS 만점왕, 서술형·최상위S 문제집, 영단어 20개)이나, 한국사까지 보는 전과목 틀 중에서 골라요. 중학교 준비는 원하는 아이만 ‘중학교 준비 칸 넣기’로 더해요.</li>
- <li><strong>아이가 고르게 해 주세요</strong>어른이 정해 주는 목표보다 스스로 고른 목표를 더 오래 지켜요. 아이디어 카드는 고를 거리를 주는 용도예요.</li>
- <li><strong>“할 수 있다”를 먼저 쌓아요</strong>작은 성공이 쌓이면 자기효능감이 자라고, 그게 공부 몰입으로 이어져요. 처음 행동은 아주 쉽게 잡아요.</li>
- <li><strong>결과보다 노력을 칭찬해요</strong>“100점이네”보다 “매일 10문장 쓴 게 보여”처럼, 아이가 한 행동을 짚어 주세요.</li>
- <li><strong>일주일에 한 번 같이 봐요</strong>별 도장이 빈 칸은 혼낼 거리가 아니라 계획을 고칠 힌트예요. 너무 어려운 행동은 더 작게 쪼개요.</li>
-</ul></div>`;
-
-const $=id=>document.getElementById(id);
-function render(keep){
- const y=scrollY;
- $("mEx").setAttribute("aria-pressed",S.mode==="ex");$("mMe").setAttribute("aria-pressed",S.mode==="me");
- $("who").innerHTML=`<div class="who">${GRP.map(([g,gl])=>`<div class="wg"><span class="lbl">${gl}</span><div class="wb" style="--n:${Object.values(EX).filter(e=>e.grp===g).length}">${Object.entries(EX).filter(([,e])=>e.grp===g).map(([k,e])=>`<button type="button" data-act="who" data-v="${k}" aria-pressed="${S.who===k}"><b>${e.type} 만다라트</b><small>${e.name} · ${e.tag} · ${e.line}</small></button>`).join("")}</div></div>`).join("")}${ed()?`<p class="note" style="margin:0">고른 예시가 실습 칸에 흐린 글씨로 깔려요.</p>`:""}</div>
- <div class="banner${ed()?" me":""}">${ed()?"<b>실습하기</b> · 내 만다라트를 직접 써요. 쓴 내용은 이 기기에 저절로 저장돼요.":"<b>예시 보기</b> · "+EX[S.who].name+"의 꽉 채운 만다라트예요. 다 봤으면 위에서 <b>실습하기</b>를 눌러요."}</div>`;
- $("main").innerHTML=STEPS+(ed()?vPrac():"")+vMan()+vCh()+ADULT;
- if(keep)scrollTo(0,y);
-}
-
-function patchGrid(k,v){
- const B=document.querySelectorAll(".mblk"),put=(b,c)=>B[b]?.querySelectorAll(".mc")[c]?.replaceChildren(v);
- if(k==="man.main")put(4,4);
- else if(k.startsWith("man.subs")){const b=+k.split(".")[2];put(4,b);put(b,4)}
- else if(k.startsWith("man.act")){const [,,b,c]=k.split(".");put(+b,+c)}
- const n=filled(S.me.man),mt=document.querySelector(".meter");if(mt){mt.querySelector("b").textContent=n;mt.querySelector("u").style.width=Math.round(n/73*100)+"%"}
-}
-
-document.addEventListener("input",e=>{const k=e.target.dataset?.k;if(!k||!ed())return;set(S.me,k,e.target.value);if(k.startsWith("man")){patchGrid(k,e.target.value);if(e.target.id==="pick-in"){const b=document.querySelector(`.medit [data-v="${S.ui.cell}"]`);if(b)b.textContent=e.target.value}}save();snap()});
-document.addEventListener("keydown",e=>{if(e.target.id==="pick-in"&&e.key==="Enter"&&!e.isComposing){e.preventDefault();$("pick-in").blur();S.ui.cell=nextCell(S.me.man,S.ui.blk,S.ui.cell,false);render(true)}});
-document.addEventListener("change",e=>{const k=e.target.dataset?.k||"";if(k.startsWith("man.subs")||k==="info.name")render(true)});
+function putAct(id,t){const L=acts(id);t=t.trim();if(!t)return;
+ if(L.includes(t)){U.msg="이미 넣은 행동이에요.";return}
+ let j=U.cell!=null&&!L[U.cell]?U.cell:L.findIndex(x=>!x);
+ if(j<0){U.msg="여덟 칸이 다 찼어요. 칸을 눌러 빼고 넣어요.";return}
+ U.undo.push([id,j,L[j]]);L[j]=t;U.msg="";U.cell=null;
+ if(!S.stars.length&&B()&&tried().length===1&&L.filter(Boolean).length===1)U.msg="행동 칸을 누르면 ★ 이번 주 약속으로 정할 수 있어요."}
 document.addEventListener("click",e=>{
- const b=e.target.closest("[data-mode],[data-act]");if(!b)return;
- if(b.dataset.mode){S.mode=b.dataset.mode;S.ui.reset=null;S.ui.cell=S.mode==="me"?firstCell(S.me.man,S.ui.blk):null;save();snap();render(true);return}
- const a=b.dataset.act,v=b.dataset.v;
- if(a==="who"){S.who=v;save();snap();render(true);return}
- if(a==="blk"){S.ui.blk=+v;S.ui.cell=ed()?firstCell(S.me.man,+v):null;{const ci=catFor(D().man.subs[+v]);if(ci!==null)S.ui.cat=ci}render(true);document.querySelector(".mlbl")?.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});return}
- if(!ed())return;
- const m=S.me;
- if(a==="cat"){S.ui.cat=+v;render(true);return}
- if(a==="chip"){const c=S.ui.cell,bk=S.ui.blk;if(c==null||!editable(m.man,bk,c))return;set(m,mPath(bk,c),v);S.ui.cell=nextCell(m.man,bk,c,true)}
- else if(a==="next"){if(S.ui.cell!=null)S.ui.cell=nextCell(m.man,S.ui.blk,S.ui.cell,false)}
- else if(a==="clr"){const c=S.ui.cell;if(c!=null)set(m,mPath(S.ui.blk,c),"")}
- else if(a==="cell"){S.ui.cell=+v;render(true);document.querySelector(".picker")?.scrollIntoView({block:"nearest",behavior:"smooth"});return}
- else if(a==="tpl"){const has=POS.some(x=>m.man.subs[x])||m.man.main;if(has&&S.ui.tpl!==v){S.ui.tpl=v;render(true);return}applyTpl(v);S.ui.tpl=null}
- else if(a==="tplN")S.ui.tpl=null;
- else if(a==="midsch"){const sb=m.man.subs,ac=m.man.act;let k=POS.find(x=>/중학/.test(sb[x]));if(k!=null){S.ui.mid="이미 들어 있어요."}else{k=POS.find(x=>!sb[x].trim());if(k==null)k=POS.slice().reverse().find(x=>ac[x].every(y=>!y.trim())&&!/마음/.test(sb[x]));if(k==null){S.ui.mid="빈 칸이 없어요. 둘레 칸 하나를 비우고 눌러요."}else{if(!m.info.tpl)m.info.tpl="빈 칸";sb[k]="중학교 준비";S.ui.blk=k;S.ui.cell=4;S.ui.mid="‘"+(POS.indexOf(k)+1)+"번째 칸’에 넣었어요."}}}
- else if(a==="send"){sendNow();const el=$("sendSt");if(el&&!S.me.info.name)el.textContent="이름을 먼저 써 주세요.";return}
- else if(a==="stamp"){const [i,j]=v.split(".").map(Number);m.ch.st[i][j]=m.ch.st[i][j]?0:1}
- else if(a==="reset")S.ui.reset=v;
- else if(a==="resetN")S.ui.reset=null;
- else if(a==="resetY"){m[v]=blank()[v];S.ui.reset=null;S.ui.cell=null}
- save();snap();render(true);
- 
-});
-
-const start=data=>{
- let s=data&&data.me?data:null;
- if(!s){try{s=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}}
- if(s){S.me=merge(blank(),s.me||{});if(s.mode)S.mode=s.mode;if(EX[s.who])S.who=s.who;if(s.ui)Object.assign(S.ui,s.ui,{reset:null,tpl:null,mid:""})}
- if(SERVER_URL)$("ftSave").textContent="쓴 내용은 이 기기에 저장되고, 실습하기에서 이름을 쓰면 선생님 구글 시트에도 보내져요.";
- if(S.mode==="me"&&S.ui.cell==null)S.ui.cell=firstCell(S.me.man,S.ui.blk);
- render();
-};
-const hot=window.claude?.hot;
-hot?.ready?hot.ready(start):start(hot?.data??{});
-}
+ const b=e.target.closest("[data-act]");if(!b||b.disabled)return;
+ const a=b.dataset.act,v=b.dataset.v,k=b.dataset.k!=null?+b.dataset.k:null;
+ const it=k!=null&&S.stars[k]?(S.plan.items[skey(S.stars[k])]):null;
+ switch(a){
+ case"tab":S.tab=v;break;
+ case"step":S.step=+v;U.zoom=null;U.more=false;U.swap=false;scrollTo({top:0});break;
+ case"save":saveOn=!saveOn;try{if(saveOn){localStorage.setItem(SAVEKEY,"1")}else{localStorage.removeItem(SAVEKEY);localStorage.removeItem(KEY)}}catch(e){}break;
+ case"band":S.band=v;if(v){S.qi=0;S.areas=null;S.core=[]}U.more=false;break;
+ case"ans":{const q=QS[S.qi];S.q[q.k]=S.q[q.k]===v?"":v;if(q.k==="blk"&&v!=="und")S.q.und="";
+  if(S.q[q.k]&&!(q.k==="blk"&&v==="und")){S.qi++;U.more=false}S.areas=null;break}
+ case"und":S.q.und=v;S.qi++;U.more=false;S.areas=null;break;
+ case"qi":S.qi=Math.max(0,Math.min(4,+v));U.more=false;if(S.qi===0)S.okNow="";break;
+ case"more":U.more=!U.more;break;
+ case"say":speak(v);return;
+ case"okNow":S.okNow=v;break;
+ case"goalMore":U.goalMore=true;break;
+ case"goal":{const G=GOALS[B()].find(x=>x.id===v);U.custom=false;S.core=[];
+  if(S.goal.id!==v){S.goal.id=v;S.goal.center=G.c;if(!S.goal.what||S.goal.vague==="")S.goal.what=S.goal.vague?S.goal.what:"";S.areas=null}break}
+ case"custom":U.custom=true;S.goal.id="";S.goal.vague="";S.areas=null;break;
+ case"core":{const x=+v,i=S.core.indexOf(x);if(i>=0)S.core.splice(i,1);else{S.core.push(x);if(S.core.length>2)S.core.shift()}S.areas=null;break}
+ case"vague":S.goal.vague=S.goal.vague===v?"":v;S.goal.vo="";break;
+ case"vo":{const V=VAGUE.find(x=>x.n===S.goal.vague),o=V.o[+v];S.goal.vo=v;const gid=B()==="low"?o[1]:o[2];
+  U.custom=false;S.core=[];S.goal.id=gid;S.goal.center=GOALS[B()].find(x=>x.id===gid).c;S.goal.what=o[3];S.areas=null;break}
+ case"method":S.goal.method=S.goal.method===v?"":v;break;
+ case"weeks":S.goal.weeks=v;break;
+ case"times":S.goal.times=v;break;
+ case"chk":S.goal.chk[+v]=b.checked;break;
+ case"fillPh":{const G=goalObj();if(G){if(!S.goal.center)S.goal.center=G.c;if(!S.goal.what)S.goal.what=G.p;if(!S.goal.want)S.goal.want=G.want;if(!S.goal.min)S.goal.min=G.min}break}
+ case"toMan":S.step=3;S.areas=null;setAreas();U.zoom=S.areas[0];scrollTo({top:0});break;
+ case"full":U.full=!U.full;break;
+ case"zoom":U.zoom=U.zoom===+v?null:+v;U.cell=null;U.more=false;U.msg="";break;
+ case"cell":U.cell=U.cell===+v?null:+v;break;
+ case"put":putAct(U.zoom,v);break;
+ case"own":{const el=$("f_own");putAct(U.zoom,el.value);break}
+ case"undo":{const u=U.undo.pop();if(u){const L=acts(u[0]);S.stars=S.stars.filter(s=>!(s.a===u[0]&&s.t===L[u[1]]));L[u[1]]=u[2]}break}
+ case"star":{const id=U.zoom,t=acts(id)[+v];const i=S.stars.findIndex(s=>s.a===id&&s.t===t);if(i>=0)S.stars.splice(i,1);else S.stars.push({a:id,t});break}
+ case"rm":{const id=U.zoom,L=acts(id),t=L[+v];U.undo.push([id,+v,t]);S.stars=S.stars.filter(s=>!(s.a===id&&s.t===t));L[+v]="";U.cell=null;break}
+ case"showAll":U.showAll=!U.showAll;break;
+ case"swapOpen":U.swap=!U.swap||U.swapTo!=null;U.swapTo=null;break;
+ case"swapTo":{const has=acts(U.zoom).some(Boolean);U.swapTo=+v;if(!has){doSwap("keep")}break}
+ case"swapDo":doSwap(v);break;
+ case"print":print();return;
+ case"dayState":{const i=+v,c=S.plan.days[i];S.plan.days[i]=c===""?"busy":c==="busy"?"rest":"";break}
+ case"pday":{if(!it)break;const i=+v,j=it.d.indexOf(i);if(j>=0)it.d.splice(j,1);else it.d.push(i);break}
+ case"cue":if(it)it.cue=it.cue===v?"":v;break;
+ case"place":if(it)it.place=it.place===v?"":v;break;
+ case"mode":if(it)it.mode=v;break;
+ case"less":if(it&&it.d.length>1)it.d.sort().pop();break;
+ case"log":{const W=S.weeks[S.wk];W.log[b.dataset.k]=W.log[b.dataset.k]===v?"":v;if(!W.log[b.dataset.k])delete W.log[b.dataset.k];break}
+ case"self":{const W=S.weeks[S.wk];W.self=W.self===v?"":v;break}
+ case"wk":S.wk=+v;break;
+ case"nextWk":S.weeks.push({log:{},helped:"",change:"",self:""});S.wk=S.weeks.length-1;scrollTo({top:0});break;
+ case"copy":try{navigator.clipboard.writeText($("parent").textContent);b.textContent="복사했어요"}catch(e){}return;
+ case"send":send();return;
+ case"reset":U.reset=!U.reset;break;
+ case"resetY":{const keep=S.ex;S=blank();S.ex=keep;U.reset=false;U.zoom=null;sendSt="";break}
+ case"ex":S.ex=v;break;
+ case"tryEx":S.tab="go";S.band=v;S.step=1;S.qi=0;break;
+ default:return}
+ render()});
+function doSwap(mode){const from=U.zoom,to=U.swapTo;if(from==null||to==null)return;
+ if(mode==="drop"){S.stars=S.stars.filter(s=>s.a!==from);delete S.acts[from]}
+ else S.stars=S.stars.filter(s=>s.a!==from);
+ const i=S.areas.indexOf(from);S.areas[i]=to;U.zoom=to;U.swap=false;U.swapTo=null;U.cell=null}
+if(!S.band)S.step=1;
+render();
 </script>
 </body>
 </html>
