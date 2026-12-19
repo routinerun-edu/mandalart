@@ -280,6 +280,8 @@ const B=()=>S.band||"low";
 const A=id=>AREA[B()][id]||AREA.low[id];
 const nm=id=>S.names[id]||A(id)[0];
 const parse=s=>{const i=s.indexOf(":");return{f:s.slice(0,i),t:s.slice(i+1)}};
+const KW=/EBS|최상위|쎈|디딤돌|길잡이|문제집|영단어 20|백지 시험|한능검|한자 급수|중학|고교학점제|지필|수행평가/;
+const XKW={high:{13:["EBS 만점왕 과학 1강","만점왕 과학 문제 풀기"],12:["만점왕 사회 문제 풀기"],5:["쎈 B단계 2쪽","최상위S 2문제 도전"],7:["최상위S 서술형 1문제"],9:["중학 영단어 미리 보기"],11:["EBS 초등 영어 듣기 1강"],2:["EBS 만점왕 국어 1강"]},low:{6:["연산 문제집 2쪽"],7:["문장제 문제집 1장"],3:["받아쓰기 급수표 1장"]}};
 const goalObj=()=>GOALS[B()].find(g=>g.id===S.goal.id)||null;
 const pickCap=()=>B()==="low"?2:3;
 const starCap=()=>B()==="low"?1:2;
@@ -416,6 +418,7 @@ function v3(){
  ${z?zoomView(z):""}
  <div class="btns"><button type="button" class="btn s" data-act="showAll">${U.showAll?"전체 만다라트 닫기":"전체 만다라트 보기"}</button>
   <button type="button" class="btn s" data-act="swapOpen">다른 방법 보기</button>
+  ${B()==="high"&&!S.areas.includes(21)?`<button type="button" class="btn s" data-act="midOpen" style="border-style:dashed;border-color:var(--org)">+ 중학교 준비 (선택)</button>`:""}
   <button type="button" class="btn s" data-act="print">인쇄</button>
   <button type="button" class="btn o" data-act="step" data-v="4"${S.stars.length?"":" disabled"}>다음: 주간 계획</button>
   ${S.stars.length?"":`<span class="note">행동을 넣고 ★을 붙이면 이번 주 약속이 돼요.</span>`}</div>
@@ -428,7 +431,7 @@ function whyOrder(){const go=goalObj(),b=blockAreas(),parts=[];
   parts.push(`‘${blk}’는 답으로 ${b.map(x=>A(x)[0]).join("·")} 영역을 그 뒤에 놓았어요. “${BLK[S.q.blk][1]}”`)}
  return parts.join(" ")}
 function zoomView(id){
- const L=acts(id),ord=orderedActs(id).filter(t=>!L.includes(t)),list=U.more?ord:ord.slice(0,3),sel=U.cell;
+ const L=acts(id),all=orderedActs(id).filter(t=>!L.includes(t)),kw=[...new Set([...all.filter(t=>KW.test(t)),...((XKW[B()]||{})[id]||[]).filter(t=>!L.includes(t))])],ord=all.filter(t=>!KW.test(t)),list=U.more?ord:ord.slice(0,3),sel=U.cell;
  return`<div class="zoom"><div>
   <label class="lbl" for="f_area">영역 이름 (고치면 바깥 칸 제목도 바뀌어요)</label><input id="f_area" data-bind="names.${id}" value="${esc(nm(id))}">
   <p class="note">${esc(A(id)[1])}</p>
@@ -440,6 +443,7 @@ function zoomView(id){
    <p class="note">처음에는 ${B()==="low"?"저학년은 1개":"고학년은 1~2개"}가 좋아요.${S.stars.length>starCap()?" 지금은 조금 많아요.":""}</p></div>`:""}
   <p class="lbl">${U.more?"이 영역의 행동 8개":"먼저 볼 행동 3개"}</p>
   <div class="chips">${list.map(t=>`<button type="button" class="chip dash" data-act="put" data-v="${esc(t)}">${esc(t)}</button>`).join("")||`<span class="note">모두 넣었어요.</span>`}</div>
+  ${kw.length?`<p class="lbl">교재·키워드</p><div class="chips">${kw.map(t=>`<button type="button" class="chip dash" data-act="put" data-v="${esc(t)}" style="background:var(--yel)">${esc(t)}</button>`).join("")}</div>`:""}
   <div class="btns">${ord.length>3?`<button type="button" class="btn s" data-act="more">${U.more?"3개만 보기":"8개 모두 보기"}</button>`:""}
    ${U.undo.length?`<button type="button" class="btn s" data-act="undo">되돌리기</button>`:""}</div>
   <label class="lbl" for="f_own">마음에 드는 게 없으면 직접 쓰기</label>
@@ -631,6 +635,7 @@ document.addEventListener("click",e=>{
  case"star":{const id=U.zoom,t=acts(id)[+v];const i=S.stars.findIndex(s=>s.a===id&&s.t===t);if(i>=0)S.stars.splice(i,1);else S.stars.push({a:id,t});break}
  case"rm":{const id=U.zoom,L=acts(id),t=L[+v];U.undo.push([id,+v,t]);S.stars=S.stars.filter(s=>!(s.a===id&&s.t===t));L[+v]="";U.cell=null;break}
  case"showAll":U.showAll=!U.showAll;break;
+ case"midOpen":U.swap=true;U.swapTo=null;if(U.zoom==null){U.zoom=S.areas[7]}U.msg="‘중학교 준비’로 바꿀 칸을 고른 뒤 아래 목록에서 ‘중학교 준비’를 눌러요.";break;
  case"swapOpen":U.swap=!U.swap||U.swapTo!=null;U.swapTo=null;break;
  case"swapTo":{const has=acts(U.zoom).some(Boolean);U.swapTo=+v;if(!has){doSwap("keep")}break}
  case"swapDo":doSwap(v);break;
