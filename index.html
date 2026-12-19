@@ -271,7 +271,7 @@ const blank=()=>({tab:"go",step:1,band:"",qi:0,q:{mot:"",blk:"",und:"",conf:"",p
  plan:{days:["","","","","","",""],items:{}},weeks:[{log:{},helped:"",change:"",self:""}],wk:0,
  who:{nick:"",grade:"",cls:""},ex:"low"});
 let S=blank();
-const U={zoom:null,cell:null,showAll:false,full:false,more:false,goalMore:false,swap:false,swapTo:null,reset:false,undo:[],msg:"",custom:false};
+const U={own:{},zoom:null,cell:null,showAll:false,full:false,more:false,goalMore:false,swap:false,swapTo:null,reset:false,undo:[],msg:"",custom:false};
 let saveOn=false;
 try{saveOn=localStorage.getItem(SAVEKEY)==="1";if(saveOn){const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)S=Object.assign(blank(),s)}}catch(e){}
 const save=()=>{if(!saveOn)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -381,17 +381,17 @@ function v2(){
  ${U.custom?`<div class="coach navy" style="margin-top:12px"><b>직접 쓴 목표</b>는 핵심 영역을 한두 개 골라 주세요.<div class="chips" style="margin-top:8px">${Object.keys(AREA[B()]).map(Number).filter(x=>x<=14||x===21).map(x=>`<button type="button" class="chip" data-act="core" data-v="${x}" aria-pressed="${S.core.includes(x)}">${esc(A(x)[0])}</button>`).join("")}</div></div>`:""}
  ${go.id||U.custom?`
  <div class="two">
-  <div><label class="lbl" for="f_want">바라는 모습 · 무엇을 할 수 있게 되면 좋겠어?</label><textarea id="f_want" data-bind="goal.want" placeholder="${esc(ph.want||"예: 과학 시간에 내 말로 대답하고 싶어요")}">${esc(go.want)}</textarea></div>
-  <div><label class="lbl${miss(0)}" for="f_why">이유 · 그게 되면 어떤 점이 좋아?</label><textarea id="f_why" class="${miss(0)}" data-bind="goal.why" placeholder="예: 책이 없어도 친구한테 알려 줄 수 있어요">${esc(go.why)}</textarea></div>
-  <div><label class="lbl" for="f_now">지금 모습 · 지난번에 어디까지 혼자 해 봤어?</label><textarea id="f_now" class="${miss(2)}" data-bind="goal.now" placeholder="예: 책을 보면서 용어 뜻을 읽었어요">${esc(go.now)}</textarea></div>
+  <div>${pickF("want","바라는 모습 · 무엇을 할 수 있게 되면 좋겠어?",gOpts("want"),"","예: 과학 시간에 내 말로 대답하고 싶어요")}</div>
+  <div>${pickF("why","이유 · 그게 되면 어떤 점이 좋아?",gOpts("why"),miss(0),"예: 책이 없어도 친구한테 알려 줄 수 있어요")}</div>
+  <div>${pickF("now","지금 모습 · 지난번에 어디까지 혼자 해 봤어?",gOpts("now"),miss(2),"예: 책을 보면서 용어 뜻을 읽었어요")}</div>
   <div><span class="lbl">방법 후보 · 어떤 게 좋아?</span><div class="chips">${METHODS.map(m=>`<button type="button" class="chip" data-act="method" data-v="${m[1]}" aria-pressed="${go.method===m[1]}">${m[1]}</button>`).join("")}</div></div>
  </div>
- <span class="lbl">약속 · 언제까지, 몇 번, 무엇을 남겨 볼까?</span>
+ <span class="lbl">약속 · 언제까지, 몇 번?</span>
  <div class="chips">${["1","2"].map(w=>`<button type="button" class="chip" data-act="weeks" data-v="${w}" aria-pressed="${go.weeks===w}">${w}주 동안</button>`).join("")}
   ${["1","2","3","매일"].map(t=>`<button type="button" class="chip" data-act="times" data-v="${t}" aria-pressed="${go.times===t}">${t==="매일"?"매일":"주 "+t+"번"}</button>`).join("")}</div>
- <textarea id="f_what" class="${miss(1)}" data-bind="goal.what" style="margin-top:8px" placeholder="${esc(ph.p||"예: 책을 덮고 개념 하나를 예와 함께 말하기")}">${esc(go.what)}</textarea>
- <div class="two"><div><label class="lbl" for="f_min">가능성 확인 · 바쁜 날에는 어디까지?</label><input id="f_min" data-bind="goal.min" placeholder="${esc(ph.min||"예: 핵심 낱말만 말하고 표시하기")}" value="${esc(go.min)}"></div>
- <div><label class="lbl" for="f_center">가운데 칸에 쓸 짧은 이름</label><input id="f_center" data-bind="goal.center" placeholder="${esc(gobj?gobj.c:"예: 과학 개념 설명하기")}" value="${esc(go.center)}"></div></div>
+ ${pickF("what","약속 · 무엇을 해 볼까?",gOpts("what"),miss(1),"예: 책을 덮고 개념 하나를 예와 함께 말하기")}
+ <div class="two"><div>${pickF("min","가능성 확인 · 바쁜 날에는 어디까지?",gOpts("min"),"","예: 핵심 낱말만 말하고 표시하기")}</div>
+ <div>${pickF("center","가운데 칸에 쓸 짧은 이름",gOpts("center"),"","예: 과학 개념 설명하기")}</div></div>
  <div class="goalcard"><b>가운데 칸</b> ${esc(go.center||"(짧은 이름)")}<br><b>목표 전문</b> <span id="fullgoal">${esc(fullGoal())}</span></div>
  <p class="lbl">스스로 확인해요</p>
  ${["내 말로 이유를 설명할 수 있어요","끝났는지 내가 확인할 수 있어요","지난번과 달라진 행동이 있어요"].map((t,i)=>`<label class="chk"><input type="checkbox" data-act="chk" data-v="${i}"${go.chk[i]?" checked":""}> ${t}</label>`).join("")}
@@ -399,6 +399,22 @@ function v2(){
  <div class="btns"><button type="button" class="btn o" data-act="toMan"${go.center&&go.what&&(goalObj()||S.core.length)?"":" disabled"}>다음: 만다라트</button>
  ${!(go.center&&go.what)?`<span class="note">가운데 이름과 약속을 쓰면 넘어가요. 예시 글을 그대로 쓰려면 <button type="button" class="btn s" data-act="fillPh">예시로 채우기</button></span>`:""}</div>`:""}
  </section>`}
+const WANTX=["혼자서 끝까지 해 보고 싶어요","친구에게 설명할 수 있으면 좋겠어요","실수를 줄이고 싶어요"];
+const WHYX=["친구한테 알려 줄 수 있어요","수업 시간이 덜 어려워져요","혼자 해내면 뿌듯해요","시험이 덜 걱정돼요","칭찬받으면 기분이 좋아요"];
+const NOWX=["어른이 도와줘야 해요","책을 보면서는 할 수 있어요","반쯤은 혼자 해요","아직 해 본 적 없어요"];
+const MINX=["5분만 하기","한 문제만 하기","핵심 낱말만 말하기"];
+function gOpts(f){const G=goalObj(),u=a=>[...new Set(a.filter(Boolean))];
+ if(f==="want")return u([G&&G.want,...WANTX]);if(f==="why")return WHYX;if(f==="now")return NOWX;
+ if(f==="min")return u([G&&G.min,...MINX]);
+ if(f==="center")return u([G&&G.c,...(S.core.length?S.core.map(x=>A(x)[0]+" 잘하기"):[])]);
+ if(f==="what"){const vs=[];VAGUE.forEach(v=>v.o.forEach(o=>{if(G&&(B()==="low"?o[1]:o[2])===G.id)vs.push(o[3])}));
+  const fa=G?G.a[0]:S.core[0];const ex=fa?orderedActs(fa).slice(0,2).map(t=>"이번 주 두 번, "+t):[];
+  return u([G&&G.p,...vs,...ex]).slice(0,5)}
+ return[]}
+function pickF(f,label,opts,cls,ph){const v=g()[f]||"",own=U.own[f]||(v&&!opts.includes(v));
+ return`<span class="lbl${cls}">${label}</span><div class="chips">${opts.map(o=>`<button type="button" class="chip" data-act="pickf" data-f="${f}" data-v="${esc(o)}" aria-pressed="${v===o}">${esc(o)}</button>`).join("")}
+ <button type="button" class="chip dash" data-act="ownf" data-f="${f}" aria-pressed="${!!own}">고를 게 없어요 · 직접 쓰기</button></div>
+ ${own?(f==="center"||f==="min"?`<input id="f_${f}" class="${cls}" data-bind="goal.${f}" placeholder="${esc(ph)}" value="${esc(v)}" style="margin-top:6px">`:`<textarea id="f_${f}" class="${cls}" data-bind="goal.${f}" placeholder="${esc(ph)}" style="margin-top:6px">${esc(v)}</textarea>`):""}`}
 function fullGoal(){const go=g();const w=go.weeks==="2"?"2주 동안 ":"";const t=go.times==="매일"?"매일":`매주 ${go.times}번`;
  if(!go.what)return"약속을 쓰면 여기에 목표 전문이 보여요.";return`${w}${/이번 주|매주|매일|오늘/.test(go.what)?"":t+", "}${go.what}.${go.min?` 바쁜 날에는 ${go.min}.`:""}`}
 
@@ -614,13 +630,15 @@ document.addEventListener("click",e=>{
  case"say":speak(v);return;
  case"okNow":S.okNow=v;break;
  case"goalMore":U.goalMore=true;break;
- case"goal":{const G=GOALS[B()].find(x=>x.id===v);U.custom=false;S.core=[];
+ case"goal":{const G=GOALS[B()].find(x=>x.id===v);U.custom=false;U.own={};S.core=[];
   if(S.goal.id!==v){S.goal.id=v;S.goal.center=G.c;if(!S.goal.what||S.goal.vague==="")S.goal.what=S.goal.vague?S.goal.what:"";S.areas=null}break}
  case"custom":U.custom=true;S.goal.id="";S.goal.vague="";S.areas=null;break;
  case"core":{const x=+v,i=S.core.indexOf(x);if(i>=0)S.core.splice(i,1);else{S.core.push(x);if(S.core.length>2)S.core.shift()}S.areas=null;break}
  case"vague":S.goal.vague=S.goal.vague===v?"":v;S.goal.vo="";break;
  case"vo":{const V=VAGUE.find(x=>x.n===S.goal.vague),o=V.o[+v];S.goal.vo=v;const gid=B()==="low"?o[1]:o[2];
   U.custom=false;S.core=[];S.goal.id=gid;S.goal.center=GOALS[B()].find(x=>x.id===gid).c;S.goal.what=o[3];S.areas=null;break}
+ case"pickf":{const f=b.dataset.f;S.goal[f]=S.goal[f]===v?"":v;U.own[f]=false;break}
+ case"ownf":{const f=b.dataset.f;U.own[f]=!U.own[f];if(U.own[f]){S.goal[f]="";setTimeout(()=>$("f_"+f)?.focus(),0)}break}
  case"method":S.goal.method=S.goal.method===v?"":v;break;
  case"weeks":S.goal.weeks=v;break;
  case"times":S.goal.times=v;break;
