@@ -12,6 +12,7 @@
 --bg:#fbfaf7;--grid:#e9ecf1;--card:#fff;--ink:#18202b;--mute:#5d6775;--line:#c9d1dc;
 --navy:#1d3c5a;--org:#f26b3a;--orgd:#c24a1e;--orgs:#ffe4d8;--soft:#eef3f8;--yel:#fff3c4;--grn:#2f8f5b;--grns:#dff3e7}
 *{box-sizing:border-box;min-width:0}
+body,button,td,th,p,label,span,div{word-break:keep-all;overflow-wrap:break-word}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;
 background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px}
 h1,h2,h3,.disp{font-family:"Jua","Noto Sans KR",sans-serif;font-weight:400;line-height:1.15;margin:0}
@@ -47,7 +48,7 @@ header.top p{margin:4px 0 0;color:#cfe0f0;font-size:16px}
 .coach.navy{background:var(--navy);color:#fff}.coach.navy b{color:#ffc9b3}
 .note{color:var(--mute);font-size:15px;margin:6px 0}
 .lbl{display:block;font-weight:700;font-size:15px;color:var(--navy);margin:14px 0 6px}
-.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:8px}
 .opts button,.chip{border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:10px 14px;min-height:48px;text-align:left;line-height:1.35}
 .opts button small{display:block;color:var(--mute);font-size:13px}
 .opts button[aria-pressed=true],.chip[aria-pressed=true]{border:2px solid var(--org);background:var(--orgs)}
@@ -373,8 +374,8 @@ function v2(){
  return`<section class="sheet"><div class="shead"><h2>02 <em>목표 설정</em></h2><span class="note">약 5분 · 지금보다 무엇이 달라지면 좋을까요?</span></div>
  ${mot?`<div class="coach"><b>코치</b> ${esc(mot[0])}</div>`:""}
  <p class="lbl">목표 고르기</p><div class="opts">${shown.map(x=>`<button type="button" data-act="goal" data-v="${x.id}" aria-pressed="${go.id===x.id&&!U.custom}"><b>${esc(x.n)}</b><small>${esc(x.want)}</small></button>`).join("")}
- ${!U.goalMore?`<button type="button" data-act="goalMore"><b>다른 목표 보기</b><small>${G.length-3}개 더</small></button>`:""}
- <button type="button" data-act="custom" aria-pressed="${U.custom||(!go.id&&!!go.center)}"><b>직접 쓰기</b><small>내 말로 목표를 써요</small></button></div>
+ </div><div class="chips" style="margin-top:8px">${!U.goalMore?`<button type="button" class="chip" data-act="goalMore">다른 목표 보기 (${G.length-3}개 더)</button>`:""}
+ <button type="button" class="chip" data-act="custom" aria-pressed="${U.custom||(!go.id&&!!go.center)}">직접 쓰기</button></div>
  <p class="lbl">이런 말이 먼저 떠올랐나요?</p><div class="chips">${VAGUE.map(v=>`<button type="button" class="chip dash" data-act="vague" data-v="${esc(v.n)}" aria-pressed="${go.vague===v.n}">${esc(v.n)}</button>`).join("")}</div>
  ${V?`<div class="coach" style="margin-top:10px"><b>조금 좁혀 볼까요?</b> 어떤 게 가장 가까워요?<div class="chips" style="margin-top:8px">${V.o.map((o,i)=>`<button type="button" class="chip" data-act="vo" data-v="${i}" aria-pressed="${go.vo===String(i)}">${esc(o[0])}</button>`).join("")}</div></div>`:""}
  ${U.custom?`<div class="coach navy" style="margin-top:12px"><b>직접 쓴 목표</b>는 핵심 영역을 한두 개 골라 주세요.<div class="chips" style="margin-top:8px">${Object.keys(AREA[B()]).map(Number).filter(x=>x<=14||x===21).map(x=>`<button type="button" class="chip" data-act="core" data-v="${x}" aria-pressed="${S.core.includes(x)}">${esc(A(x)[0])}</button>`).join("")}</div></div>`:""}
